@@ -1,0 +1,30 @@
+# TFG — plantilla de kibana.yml. tfg-credenciales-elastic.sh sustituye los marcadores y
+# escribe el resultado en /opt/tfg/elastic/secretos/kibana.yml (permisos 600), que no está
+# en el repositorio.
+server.name: tfg-kibana
+server.host: "0.0.0.0"
+# Dirección con la que se entra desde el anfitrión (redirección de la NAT)
+server.publicBaseUrl: "https://127.0.0.1:5601"
+server.shutdownTimeout: "5s"
+
+# HTTPS con la CA propia del despliegue (el navegador avisará: no es una CA pública)
+server.ssl.enabled: true
+server.ssl.certificate: /usr/share/kibana/config/certs/kibana/kibana.crt
+server.ssl.key: /usr/share/kibana/config/certs/kibana/kibana.key
+
+# Conexión con Elasticsearch: TLS con verificación completa (CA y nombre del host)
+elasticsearch.hosts: ["https://elasticsearch:9200"]
+elasticsearch.username: kibana_system
+elasticsearch.password: "@@KIBANA_PASSWORD@@"
+elasticsearch.ssl.certificateAuthorities: ["/usr/share/kibana/config/certs/ca.crt"]
+elasticsearch.ssl.verificationMode: full
+
+# Claves de cifrado (sesiones, objetos guardados e informes); fijas para que sobrevivan
+# a recrear el contenedor
+xpack.security.encryptionKey: "@@CLAVE_SEGURIDAD@@"
+xpack.encryptedSavedObjects.encryptionKey: "@@CLAVE_OBJETOS@@"
+xpack.reporting.encryptionKey: "@@CLAVE_INFORMES@@"
+
+# Laboratorio: sin envío de datos de uso a Elastic
+telemetry.optIn: false
+telemetry.allowChangingOptInStatus: false

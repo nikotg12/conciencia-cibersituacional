@@ -1,0 +1,13 @@
+# Recogida de ThreatFox: cada hora, a y 10.
+[Unit]
+Description=TFG: recogida de ThreatFox (cada hora, a y 10)
+
+[Timer]
+OnCalendar=*-*-* *:10:00
+# Si el SOC estaba apagado a esa hora, se lanza al arrancar (una vez).
+Persistent=true
+AccuracySec=1min
+Unit=tfg-osint-threatfox.service
+
+[Install]
+WantedBy=timers.target

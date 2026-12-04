@@ -1,0 +1,12 @@
+sáb 14 nov 2026 17:31:22 UTC
+evento	valor	pais	evento_wazuh_s	wazuh_indice_s	indice_correlacion_s	total_s
+2026-11-14T17:29:14.603000Z	c.geng7.org	None	4.203	49.424	0.933	54.561
+
+1 parejas
+evento_wazuh: n=1 min=4.203 s mediana=4.203 s max=4.203 s
+wazuh_indice: n=1 min=49.424 s mediana=49.424 s max=49.424 s
+indice_correlacion: n=1 min=0.933 s mediana=0.933 s max=0.933 s
+total: n=1 min=54.561 s mediana=54.561 s max=54.561 s
+2026-11-14 17:31:22,318 INFO tfg_middleware.latencia: CSV escrito en /tmp/f42-e3-latencia.csv
+alerta,indicador,valor,pais,evento,evento_wazuh,wazuh_indice,indice_correlacion,total
+wazuh:1794677358.761645,threatfox:2028697,c.geng7.org,,2026-11-14T17:29:14.603000Z,4.203,49.424308,0.933475,54.560783

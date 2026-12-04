@@ -1,0 +1,29 @@
+2026-11-14T17:29:03.574000Z 100101 3 None sin_tecnica ev-wz=4.22 wz-ix=60.435665 {"destination": {"ip": "10.10.10.10", "port": 53}}
+2026-11-14T17:29:05.459000Z 100101 3 None sin_tecnica ev-wz=3.487 wz-ix=59.28375 {"destination": {"ip": "10.10.10.10", "port": 53}}
+2026-11-14T17:29:06.473000Z 100101 3 None sin_tecnica ev-wz=3.7 wz-ix=58.056834 {"destination": {"ip": "10.10.10.10", "port": 53}}
+2026-11-14T17:29:07.475000Z 100101 3 None sin_tecnica ev-wz=4.162 wz-ix=56.592917 {"destination": {"ip": "10.10.10.10", "port": 53}}
+2026-11-14T17:29:14.602000Z 100101 3 None sin_tecnica ev-wz=4.163 wz-ix=49.465177 {"destination": {"ip": "10.10.10.10", "port": 53}}
+2026-11-14T17:29:14.603000Z 100100 3 None sin_tecnica ev-wz=4.203 wz-ix=49.424308 {"dns": {"question": {"name": "c.geng7.org"}}}
+2026-11-14T17:29:15.609000Z 100101 3 None sin_tecnica ev-wz=4.178 wz-ix=48.443419 {"destination": {"ip": "10.10.10.10", "port": 53}}
+2026-11-14T17:29:17.504000Z 100101 3 None sin_tecnica ev-wz=4.067 wz-ix=46.659548 {"destination": {"ip": "10.10.10.10", "port": 53}}
+2026-11-14T17:29:17.607000Z 61109 5 None sin_tecnica ev-wz=0.0 wz-ix=50.622977 {}
+2026-11-14T17:29:18.507000Z 100101 3 None sin_tecnica ev-wz=4.081 wz-ix=45.642709 {"destination": {"ip": "10.10.10.10", "port": 53}}
+2026-11-14T17:29:19.511000Z 100101 3 None sin_tecnica ev-wz=4.094 wz-ix=44.625815 {"destination": {"ip": "10.10.10.10", "port": 53}}
+2026-11-14T17:29:30.092000Z 100100 3 None sin_tecnica ev-wz=3.002 wz-ix=35.137185 {"dns": {"question": {"name": "tfg-victima"}}}
+2026-11-14T17:29:30.390000Z 100100 3 None sin_tecnica ev-wz=4.157 wz-ix=33.684273 {"dns": {"question": {"name": "tfg-victima"}}}
+2026-11-14T17:29:30.390000Z 100100 3 None sin_tecnica ev-wz=4.234 wz-ix=33.607356 {"dns": {"question": {"name": "tfg-victima"}}}
+2026-11-14T17:29:30.592000Z 100101 3 None sin_tecnica ev-wz=4.032 wz-ix=33.607445 {"destination": {"ip": "10.10.10.10", "port": 53}}
+2026-11-14T17:29:30.605000Z 92154 4 ['T1053'] regla_wazuh ev-wz=0.776 wz-ix=36.849908 {"file": {"hash": {"sha1": "bf09e52372cf6663743a6fc58fcdb75d7551cd64", "md5": "df9e41ff2cf7430b4a29b24bb86ab7b0", "sha25
+2026-11-14T17:29:31.597000Z 100101 3 None sin_tecnica ev-wz=3.994 wz-ix=32.64055 {"destination": {"ip": "10.10.10.10", "port": 53}}
+2026-11-14T17:29:32.371000Z 92152 6 ['T1210'] regla_wazuh ev-wz=0.707 wz-ix=35.153038 {"file": {"hash": {"sha1": "025b8d38e74e570078a5bf9030672ed229f70959", "md5": "a2505e3d792e756e6169c7637ee56a16", "sha25
+2026-11-14T17:29:37.309000Z 60668 3 None sin_tecnica ev-wz=0.0 wz-ix=30.922609 {}
+2026-11-14T17:29:37.826000Z 100101 3 None sin_tecnica ev-wz=4.175 wz-ix=26.230691 {"destination": {"ip": "10.10.10.10", "port": 53}}
+2026-11-14T17:29:49.861000Z 100101 3 None sin_tecnica ev-wz=4.128 wz-ix=14.242774 {"destination": {"ip": "10.10.10.10", "port": 53}}
+2026-11-14T17:29:50.861000Z 100101 3 None sin_tecnica ev-wz=4.161 wz-ix=13.209857 {"destination": {"ip": "10.10.10.10", "port": 53}}
+2026-11-14T17:30:02.429000Z 100101 3 None sin_tecnica ev-wz=4.107 wz-ix=62.714301 {"destination": {"ip": "10.10.10.10", "port": 53}}
+2026-11-14T17:30:03.429000Z 100101 3 None sin_tecnica ev-wz=4.572 wz-ix=61.24947 {"destination": {"ip": "10.10.10.10", "port": 53}}
+2026-11-14T17:30:06.240000Z 92154 4 ['T1053'] regla_wazuh ev-wz=0.297 wz-ix=62.713383 {"file": {"hash": {"sha1": "bf09e52372cf6663743a6fc58fcdb75d7551cd64", "md5": "df9e41ff2cf7430b4a29b24bb86ab7b0", "sha25
+2026-11-14T17:30:06.263000Z 60642 3 None sin_tecnica ev-wz=0.0 wz-ix=62.987223 {}
+2026-11-14T17:30:30.545000Z 60608 4 None sin_tecnica ev-wz=0.0 wz-ix=38.705533 {}
+evento->wazuh n=27 mediana=4.1 min=0.0 max=4.6
+wazuh->indice n=27 mediana=45.6 min=13.2 max=63.0

@@ -1,0 +1,13 @@
+{
+  "description": "TFG: solo lectura de las alertas de Wazuh, para el middleware",
+  "cluster_permissions": [
+    "cluster_composite_ops_ro",
+    "indices:data/read/scroll/clear"
+  ],
+  "index_permissions": [
+    {
+      "index_patterns": ["wazuh-alerts-4.x-*"],
+      "allowed_actions": ["read"]
+    }
+  ]
+}

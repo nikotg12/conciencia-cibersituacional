@@ -1,0 +1,21 @@
+=== 2026-11-13T16:32:01Z  ventana [2026-11-13T16:32:00Z, now]
+--- documentos por indice
+tfg-alertas        2019
+tfg-correlaciones    10
+tfg-descartes       395
+tfg-indicadores   56212
+
+--- indicadores por metodo
+{"hits":{"total":{"value":56212}},"aggregations":{"m":{"buckets":[{"key":"feed","doc_count":53728},{"key":"patron","doc_count":1488},{"key":"llm","doc_count":996}]}}}
+--- Wazuh: alertas en la ventana por regla
+{"hits":{"total":{"value":0}},"aggregations":{"r":{"buckets":[]}}}
+--- tfg-alertas creadas en la ventana (event.created) por regla
+{"hits":{"total":{"value":0}},"aggregations":{"r":{"buckets":[]}}}
+--- tfg-correlaciones creadas en la ventana
+{"hits":{"total":{"value":0}}}
+--- servicios de feeds y carga desde 2026-11-13T16:32:00Z
+[tfg-osint-threatfox]
+[tfg-osint-otx]
+[tfg-osint-cisa-rss]
+[tfg-middleware-carga]
+[ciclo] ejecuciones: 0  fallos: 0

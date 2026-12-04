@@ -1,0 +1,29 @@
+=== 2026-11-14T17:26:08Z  ventana [2026-11-14T17:21:27.468Z, now]
+--- documentos por indice
+tfg-alertas        2351
+tfg-correlaciones    15
+tfg-descartes       423
+tfg-indicadores   59257
+
+--- indicadores por metodo
+{"hits":{"total":{"value":59257}},"aggregations":{"m":{"buckets":[{"key":"feed","doc_count":56919},{"key":"patron","doc_count":1488},{"key":"llm","doc_count":850}]}}}
+--- Wazuh: alertas en la ventana por regla
+{"hits":{"total":{"value":15}},"aggregations":{"r":{"buckets":[{"key":"100100","doc_count":5,"t":{"doc_count_error_upper_bound":0,"sum_other_doc_count":0,"buckets":[]},"n":{"value":3.0}},{"key":"86601","doc_count":5,"t":{"doc_count_error_upper_bound":0,"sum_other_doc_count":0,"buckets":[]},"n":{"value":3.0}},{"key":"92154","doc_count":3,"t":{"doc_count_error_upper_bound":0,"sum_other_doc_count":0,"buckets":[{"key":"T1053.005","doc_count":3}]},"n":{"value":4.0}},{"key":"60642","doc_count":1,"t":{"doc_count_error_upper_bound":0,"sum_other_doc_count":0,"buckets":[]},"n":{"value":3.0}},{"key":"92910","doc_count":1,"t":{"doc_count_error_upper_bound":0,"sum_other_doc_count":0,"buckets":[{"key":"T1055","doc_count":1}]},"n":{"value":12.0}}]}}}
+--- tfg-alertas creadas en la ventana (event.created) por regla
+{"hits":{"total":{"value":15}},"aggregations":{"r":{"buckets":[{"key":"100100","doc_count":5},{"key":"86601","doc_count":5},{"key":"92154","doc_count":3},{"key":"60642","doc_count":1},{"key":"92910","doc_count":1}]}}}
+--- tfg-correlaciones creadas en la ventana
+{"hits":{"total":{"value":5},"hits":[{"_source":{"rule":{"id":"86601"},"threat":{"enrichments":{"matched":{"atomic":"195.248.240.197","field":"related.ip","type":"indicator_match_rule","id":"threatfox:2028589","index":"tfg-indicadores","occurred":"2026-11-14T17:23:16.873229Z"}}}}},{"_source":{"rule":{"id":"86601"},"threat":{"enrichments":{"matched":{"atomic":"197.206.148.126","field":"related.ip","type":"indicator_match_rule","id":"threatfox:2028686","index":"tfg-indicadores","occurred":"2026-11-14T17:21:58.847209Z"}}}}},{"_source":{"rule":{"id":"86601"},"threat":{"enrichments":{"matched":{"atomic":"23.158.24.136","field":"related.ip","type":"indicator_match_rule","id":"threatfox:2028591","index":"tfg-indicadores","occurred":"2026-11-14T17:22:24.902103Z"}}}}},{"_source":{"rule":{"id":"86601"},"threat":{"enrichments":{"matched":{"atomic":"209.99.190.30","field":"related.ip","type":"indicator_match_rule","id":"threatfox:2028590","index":"tfg-indicadores","occurred":"2026-11-14T17:22:50.873169Z"}}}}},{"_source":{"rule":{"id":"86601"},"threat":{"enrichments":{"matched":{"atomic":"8.162.11.200","field":"related.ip","type":"indicator_match_rule","id":"threatfox:2028687","index":"tfg-indicadores","occurred":"2026-11-14T17:21:28.714122Z"}}}}}]}}
+--- servicios de feeds y carga desde 2026-11-14T17:21:27.468Z
+[tfg-osint-threatfox]
+[tfg-osint-otx]
+2026-11-14T17:25:11+00:00 tfg-soc python[9584]: 2026-11-14 17:25:11,683 INFO tfg_middleware.colectores.almacen: Guardado otx/2026/11/14/otx-subscribed-20261114T172511.309950Z.descartes.jsonl (8704 bytes, SHA256 d24c1de6305c7a84d69471859f2909a83c2afaf543e5e913adbb01ccfac9a70f)
+2026-11-14T17:25:11+00:00 tfg-soc python[9584]: 2026-11-14 17:25:11,690 INFO tfg_middleware.colectores.almacen: Guardado otx/2026/11/14/otx-subscribed-20261114T172511.309950Z.textos.jsonl (12068 bytes, SHA256 38ee9a00ec10c8808a2a3a5a71c066bbbf5437ecaaf3f8c1278cde1874111b11)
+2026-11-14T17:25:11+00:00 tfg-soc python[9584]: 2026-11-14 17:25:11,701 INFO tfg_middleware.colectores.almacen: Guardado otx/2026/11/14/otx-subscribed-20261114T172511.309950Z.meta.json (3818 bytes, SHA256 4e6b58b7db1d2525003aa34960ae29a922dd85e33bdb0405850116e0d9288268)
+2026-11-14T17:25:11+00:00 tfg-soc python[9584]: 2026-11-14 17:25:11,701 INFO tfg_middleware.colectores.otx.recogida: OTX (modified_since=2026-11-13T17:15:08): 1 páginas, 5 pulsos de AlienVault → 73 indicadores, 16 descartes, 5 textos; técnicas sin traducción: {}
+2026-11-14T17:25:11+00:00 tfg-soc python[9584]: 2026-11-14 17:25:11,701 INFO tfg_middleware.colectores.otx: Metadatos: /opt/tfg/middleware/datos/osint/otx/2026/11/14/otx-subscribed-20261114T172511.309950Z.meta.json
+2026-11-14T17:25:11+00:00 tfg-soc systemd[1]: tfg-osint-otx.service: Deactivated successfully.
+2026-11-14T17:25:11+00:00 tfg-soc systemd[1]: Finished tfg-osint-otx.service - TFG: recogida de OTX (desde la última correcta − 24 h).
+2026-11-14T17:25:11+00:00 tfg-soc systemd[1]: tfg-osint-otx.service: Consumed 10.306s CPU time.
+[tfg-osint-cisa-rss]
+[tfg-middleware-carga]
+[ciclo] ejecuciones: 5  fallos: 0

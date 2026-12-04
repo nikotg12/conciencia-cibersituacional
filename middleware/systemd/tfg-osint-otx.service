@@ -1,0 +1,51 @@
+# Recogida de OTX (desde la última correcta − 24 h). Para el funcionamiento continuo, no para medir (las métricas de los feeds usan la instantánea).
+[Unit]
+Description=TFG: recogida de OTX (desde la última correcta − 24 h)
+Documentation=file:///opt/tfg/middleware/README.md
+Wants=network-online.target
+After=network-online.target time-sync.target
+OnFailure=tfg-osint-fallo@%n.service
+
+[Service]
+Type=oneshot
+User=tfg-middleware
+Group=tfg-middleware
+WorkingDirectory=/opt/tfg/middleware
+Environment=PYTHONPATH=src PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+# Rutas de TFG_SECRETOS, TFG_DATOS_OSINT… (opcional; sin él valen las del SOC)
+EnvironmentFile=-/opt/tfg/middleware/.env
+UMask=0027
+Nice=10
+TimeoutStartSec=15min
+MemoryMax=1G
+# --- Endurecimiento ---
+NoNewPrivileges=true
+ProtectSystem=strict
+# Solo escribe en sus datos OSINT; todo lo demás, solo lectura o inaccesible.
+ReadWritePaths=/opt/tfg/middleware/datos/osint
+InaccessiblePaths=-/opt/tfg/wazuh-docker -/opt/tfg/elastic -/opt/tfg/suricata -/opt/tfg/usuarios
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+ProtectProc=invisible
+ProcSubset=pid
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+RemoveIPC=true
+CapabilityBoundingSet=
+AmbientCapabilities=
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
+SystemCallErrorNumber=EPERM
+ExecStart=/opt/tfg/middleware/.venv/bin/python -m tfg_middleware.colectores.otx --desde-ultima --dias 2

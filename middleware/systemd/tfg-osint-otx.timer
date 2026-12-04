@@ -1,0 +1,13 @@
+# Recogida de OTX: cada hora, a y 25.
+[Unit]
+Description=TFG: recogida de OTX (cada hora, a y 25)
+
+[Timer]
+OnCalendar=*-*-* *:25:00
+# Si el SOC estaba apagado a esa hora, se lanza al arrancar (una vez).
+Persistent=true
+AccuracySec=1min
+Unit=tfg-osint-otx.service
+
+[Install]
+WantedBy=timers.target

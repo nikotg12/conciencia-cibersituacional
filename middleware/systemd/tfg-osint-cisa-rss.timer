@@ -1,0 +1,13 @@
+# RSS de CISA, a diario a las 20:40 hora de Madrid (el SOC está en UTC).
+[Unit]
+Description=TFG: RSS de CISA (diario, 20:40 Europe/Madrid)
+
+[Timer]
+OnCalendar=*-*-* 20:40:00 Europe/Madrid
+# Si el SOC estaba apagado a esa hora, se lanza al arrancar.
+Persistent=true
+AccuracySec=1min
+Unit=tfg-osint-cisa-rss.service
+
+[Install]
+WantedBy=timers.target

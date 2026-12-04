@@ -1,0 +1,103 @@
+# TFG — Elasticsearch y Kibana 9.5.6 en tfg-soc (/opt/tfg/elastic/docker-compose.yml).
+#
+# Un solo nodo, licencia Basic, con autenticación y TLS. Separado de los compose de Wazuh
+# y de Suricata, con su propia red de Docker.
+#
+# Puertos: Docker publica con reglas propias de iptables que no pasan por ufw, así que cada
+# puerto se liga a una IP concreta y ninguno queda en 10.10.10.10 (tfg-lab).
+#
+# Secretos: ninguno en este fichero ni en variables de entorno, que serían visibles con
+# «ps» y «docker inspect». Están en secretos/ (lo crea tfg-credenciales-elastic.sh en el
+# SOC; no está en el repositorio).
+#
+# Certificados: los genera tfg-elastic-certs.sh. Cada contenedor monta solo su clave y el
+# certificado de la CA; la clave de la CA queda fuera de los dos.
+name: elastic
+
+services:
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:9.5.6
+    hostname: elasticsearch
+    restart: always
+    ports:
+      # Solo desde el propio SOC (el middleware). El 9201 es el indexador de Wazuh.
+      - "127.0.0.1:9200:9200"
+    environment:
+      - node.name=tfg-es
+      - cluster.name=tfg-soc
+      - discovery.type=single-node
+      # Licencia Basic explícita: incluye seguridad, roles y Kibana Maps.
+      - xpack.license.self_generated.type=basic
+      - xpack.security.enabled=true
+      # TLS en la API HTTP
+      - xpack.security.http.ssl.enabled=true
+      - xpack.security.http.ssl.key=certs/elasticsearch/elasticsearch.key
+      - xpack.security.http.ssl.certificate=certs/elasticsearch/elasticsearch.crt
+      - xpack.security.http.ssl.certificate_authorities=certs/ca.crt
+      # TLS en el transporte (con un solo nodo no hay tráfico entre nodos, pero queda activado)
+      - xpack.security.transport.ssl.enabled=true
+      - xpack.security.transport.ssl.key=certs/elasticsearch/elasticsearch.key
+      - xpack.security.transport.ssl.certificate=certs/elasticsearch/elasticsearch.crt
+      - xpack.security.transport.ssl.certificate_authorities=certs/ca.crt
+      - xpack.security.transport.ssl.verification_mode=certificate
+      # Contraseña inicial de «elastic», leída de un fichero (permisos 600 o 400)
+      - ELASTIC_PASSWORD_FILE=/run/secrets/elastic_password
+      # Heap fijo (Xms = Xmx) y sin intercambio a disco: el SOC tiene swap. 2 GB desde el
+      # 2026-11-07 (era 3): con 500 000 documentos de prueba, los datos vivos son ~411 MB
+      - "ES_JAVA_OPTS=-Xms2g -Xmx2g"
+      - bootstrap.memory_lock=true
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+    # Límite para no dejar sin memoria a Wazuh: heap, memoria fuera del heap y caché de disco
+    # de los ficheros del índice (recuperable). 4 GB desde el 2026-11-07 (era 4,5 GB)
+    mem_limit: 4000m
+    volumes:
+      - esdata:/usr/share/elasticsearch/data
+      - ./certs/ca.crt:/usr/share/elasticsearch/config/certs/ca.crt:ro
+      - ./certs/elasticsearch:/usr/share/elasticsearch/config/certs/elasticsearch:ro
+      - ./secretos/elastic_password:/run/secrets/elastic_password:ro
+    healthcheck:
+      # Sin credenciales: basta con que la API responda por TLS y exija autenticación
+      test:
+        - CMD-SHELL
+        - curl -s --cacert config/certs/ca.crt https://localhost:9200 | grep -q 'missing authentication credentials'
+      interval: 10s
+      timeout: 10s
+      retries: 60
+      start_period: 30s
+
+  kibana:
+    image: docker.elastic.co/kibana/kibana:9.5.6
+    hostname: kibana
+    restart: always
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+    ports:
+      # Solo por la NAT (redirección 127.0.0.1:5601 del anfitrión), como el panel de Wazuh
+      - "10.0.2.15:5601:5601"
+    environment:
+      # Heap de Node por debajo del límite del contenedor
+      - NODE_OPTIONS=--max-old-space-size=1024
+    # 2 GB desde el 2026-11-07 (era 1,5 GB): llegó a tocar ese límite
+    mem_limit: 2000m
+    volumes:
+      - kibanadata:/usr/share/kibana/data
+      - ./certs/ca.crt:/usr/share/kibana/config/certs/ca.crt:ro
+      - ./certs/kibana:/usr/share/kibana/config/certs/kibana:ro
+      # Lleva la contraseña de kibana_system y las claves de cifrado (generado en el SOC)
+      - ./secretos/kibana.yml:/usr/share/kibana/config/kibana.yml:ro
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - curl -s -o /dev/null -w '%{http_code}' --cacert config/certs/ca.crt https://localhost:5601/api/status | grep -qE '^(200|401|503)$'
+      interval: 15s
+      timeout: 10s
+      retries: 40
+      start_period: 60s
+
+volumes:
+  esdata:
+  kibanadata:

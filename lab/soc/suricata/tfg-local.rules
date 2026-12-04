@@ -1,0 +1,11 @@
+# TFG: reglas locales de Suricata (aparte de ET Open, que no se toca).
+# Ruta en el SOC: /opt/tfg/suricata/etc/tfg-local.rules (/etc/suricata/ en el contenedor),
+# cargada desde suricata.yaml (rule-files).
+#
+# 1000001 — Escenario de C2: la víctima (10.10.10.20) intenta abrir una
+# conexión TCP hacia fuera de la red del laboratorio. Sysmon no registra los intentos
+# fallidos y Suricata solo escribe alertas, así que sin esta regla el intento no deja rastro.
+# - flags:S,12 → solo el SYN inicial (sin ACK; se ignoran los bits ECN 1 y 2).
+# - threshold limit by_flow → una alerta por conexión: las retransmisiones del SYN
+#   pertenecen al mismo flujo y no generan más alertas en 60 s.
+alert tcp 10.10.10.20 any -> ![10.10.10.0/24] any (msg:"TFG intento de conexion TCP saliente desde la victima"; flags:S,12; threshold:type limit, track by_flow, count 1, seconds 60; classtype:policy-violation; sid:1000001; rev:1;)

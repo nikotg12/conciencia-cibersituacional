@@ -1,0 +1,36 @@
+{
+  "settings": {"number_of_shards": 1, "number_of_replicas": 0},
+  "mappings": {
+    "dynamic": true,
+    "date_detection": false,
+    "dynamic_templates": [
+      {"cadenas": {"match_mapping_type": "string", "mapping": {"type": "keyword", "ignore_above": 1024}}}
+    ],
+    "properties": {
+      "@timestamp": {"type": "date"},
+      "event": {"properties": {"kind": {"type": "keyword"}, "dataset": {"type": "keyword"},
+        "provider": {"type": "keyword"}, "id": {"type": "keyword"},
+        "created": {"type": "date"}, "ingested": {"type": "date"}}},
+      "tags": {"type": "keyword"},
+      "rule": {"properties": {"id": {"type": "keyword"}, "level": {"type": "long"}, "description": {"type": "keyword"}}},
+      "agent": {"properties": {"id": {"type": "keyword"}, "name": {"type": "keyword"}}},
+      "source": {"properties": {"ip": {"type": "ip"}, "port": {"type": "long"}}},
+      "destination": {"properties": {"ip": {"type": "ip"}, "port": {"type": "long"}}},
+      "dns": {"properties": {"question": {"properties": {"name": {"type": "keyword"}}}}},
+      "file": {"properties": {"hash": {"properties": {"md5": {"type": "keyword"}, "sha1": {"type": "keyword"}, "sha256": {"type": "keyword"}}}}},
+      "observer": {"properties": {"geo": {"properties": {"location": {"type": "geo_point"}}}}},
+      "threat": {"properties": {
+          "technique": {"properties": {"id": {"type": "keyword"}, "name": {"type": "keyword"},
+            "subtechnique": {"properties": {"id": {"type": "keyword"}, "name": {"type": "keyword"}}}}},
+          "tactic": {"properties": {"id": {"type": "keyword"}, "name": {"type": "keyword"}}},
+          "software": {"properties": {"name": {"type": "keyword"}}},
+          "group": {"properties": {"name": {"type": "keyword"}}},
+          "feed": {"properties": {"name": {"type": "keyword"}}}
+      }},
+      "Enriquecimiento": {"properties": {
+        "metodo": {"type": "keyword"}, "fuente": {"type": "keyword"}, "id_fuente": {"type": "keyword"},
+        "version_attack": {"type": "keyword"}, "modelo": {"type": "keyword"}, "texto_origen": {"type": "keyword"}
+      }}
+    }
+  }
+}

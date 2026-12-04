@@ -1,0 +1,37 @@
+# TFG: rotación de los registros de Suricata (ruta en el SOC: /etc/logrotate.d/tfg-suricata).
+# Sin «su»: con él, postrotate se ejecuta como suricata y no puede usar Docker.
+# El directorio (750, suricata) no es escribible por grupo ni otros, así que
+# logrotate lo acepta ejecutándose como root.
+
+# Salidas (eve.json, stats.log): tras rotar, SIGHUP al contenedor y Suricata las
+# vuelve a abrir en la siguiente escritura, sin perder líneas. El logcollector de
+# Wazuh detecta el cambio de inodo y sigue leyendo el eve.json nuevo.
+/opt/tfg/suricata/log/eve.json
+/opt/tfg/suricata/log/stats.log
+{
+    daily
+    maxsize 200M
+    rotate 14
+    compress
+    delaycompress
+    missingok
+    notifempty
+    nocreate
+    sharedscripts
+    postrotate
+        /usr/bin/docker kill --signal=HUP suricata-suricata-1 >/dev/null 2>&1 || true
+    endscript
+}
+
+# Registro del motor: Suricata no lo reabre con SIGHUP (comprobado en la 8.0.8),
+# así que se copia y se trunca. Apenas crece; perder alguna línea no afecta a los datos.
+/opt/tfg/suricata/log/suricata.log
+{
+    weekly
+    rotate 8
+    compress
+    delaycompress
+    missingok
+    notifempty
+    copytruncate
+}

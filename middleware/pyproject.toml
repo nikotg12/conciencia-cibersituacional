@@ -1,0 +1,13 @@
+[project]
+name = "tfg-middleware"
+version = "0.1.0"
+description = "Middleware del sistema de conciencia cibersituacional (TFG, ETSIT-UPM)"
+requires-python = ">=3.12"
+# Sin dependencias de ejecución por ahora: el catálogo usa solo la biblioteca estándar.
+dependencies = []
+
+[tool.pytest.ini_options]
+# El código está en src/ y no se instala: pytest lo añade al sys.path.
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"

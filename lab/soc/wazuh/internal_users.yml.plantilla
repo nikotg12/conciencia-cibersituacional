@@ -1,0 +1,27 @@
+---
+# TFG — usuarios internos del indexador de Wazuh (OpenSearch Security).
+# Plantilla: tfg-credenciales.sh sustituye los marcadores por los hashes bcrypt
+# y escribe config/wazuh_indexer/internal_users.yml (permisos 600, fuera del repositorio).
+#
+# Cambio respecto al original de wazuh-docker v4.14.9: se eliminan los usuarios
+# de demostración kibanaro, logstash, readall y snapshotrestore, que traen
+# contraseñas por defecto conocidas (iguales a su nombre) y no se usan.
+# El usuario de solo lectura del middleware se creará en su paso.
+
+_meta:
+  type: "internalusers"
+  config_version: 2
+
+# Administrador del indexador; también lo usan Filebeat (gestor) y el panel
+admin:
+  hash: "@@HASH_ADMIN@@"
+  reserved: true
+  backend_roles:
+  - "admin"
+  description: "Administrador (contrasena cambiada, TFG)"
+
+# Usuario interno con el que el panel se conecta al indexador
+kibanaserver:
+  hash: "@@HASH_KIBANASERVER@@"
+  reserved: true
+  description: "Usuario interno del panel (contrasena cambiada, TFG)"

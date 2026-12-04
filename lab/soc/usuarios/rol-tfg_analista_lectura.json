@@ -1,0 +1,24 @@
+{
+  "elasticsearch": {
+    "cluster": [],
+    "indices": [
+      {
+        "names": ["tfg-*"],
+        "privileges": ["read", "view_index_metadata"]
+      }
+    ]
+  },
+  "kibana": [
+    {
+      "base": [],
+      "feature": {
+        "discover_v2": ["read"],
+        "dashboard_v2": ["read"],
+        "maps_v2": ["read"],
+        "visualize_v2": ["read"],
+        "indexPatterns": ["read"]
+      },
+      "spaces": ["default"]
+    }
+  ]
+}

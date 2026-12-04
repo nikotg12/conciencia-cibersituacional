@@ -1,0 +1,19 @@
+# Un ciclo de alertas seguido de uno de correlación. Lo lanza
+# tfg-middleware-ciclo.timer cada 60 s.
+[Unit]
+Description=TFG: ciclo de alertas y correlación por IoC (cada 60 s)
+Documentation=file:///opt/tfg/middleware/README.md
+After=network-online.target time-sync.target docker.service
+
+[Service]
+Type=oneshot
+User=tfg-middleware
+Group=tfg-middleware
+WorkingDirectory=/opt/tfg/middleware
+Environment=PYTHONPATH=src PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+EnvironmentFile=-/opt/tfg/middleware/.env
+# Un ciclo normal dura unos segundos; el límite evita que uno atascado bloquee los siguientes.
+TimeoutStartSec=5min
+# Si falla la lectura de alertas, no se correlaciona; el ciclo siguiente lo vuelve a intentar.
+ExecStart=/opt/tfg/middleware/.venv/bin/python -m tfg_middleware.alertas
+ExecStart=/opt/tfg/middleware/.venv/bin/python -m tfg_middleware.correlacion

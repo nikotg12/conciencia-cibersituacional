@@ -1,0 +1,18 @@
+# TFG — certificados de Elasticsearch y Kibana (entrada de elasticsearch-certutil).
+# Los nombres son los que usan los clientes: Kibana llega a Elasticsearch como
+# «elasticsearch» por la red de Docker; el middleware, por 127.0.0.1 o localhost; el
+# navegador del anfitrión, a Kibana por 127.0.0.1 (redirección de la NAT).
+instances:
+  - name: elasticsearch
+    dns:
+      - elasticsearch
+      - localhost
+    ip:
+      - 127.0.0.1
+  - name: kibana
+    dns:
+      - kibana
+      - localhost
+    ip:
+      - 127.0.0.1
+      - 10.0.2.15

@@ -1,0 +1,8 @@
+# Ficheros de configuración de las VM Linux: siempre con fin de línea LF
+lab/** text eol=lf
+# Configuración de Sysmon generada: se guarda byte a byte (el perfil original trae CR sueltos en comentarios)
+lab/victima/sysmon/sysmonconfig-tfg.xml -text
+# Código del middleware (se ejecuta en el SOC): siempre con LF
+middleware/** text eol=lf
+# Registros de las medidas: se guardan byte a byte, como salieron del SOC (los CSV llevan CRLF)
+lab/medidas/** -text

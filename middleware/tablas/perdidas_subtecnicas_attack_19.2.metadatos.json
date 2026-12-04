@@ -1,0 +1,116 @@
+{
+  "tabla": "perdidas_subtecnicas_attack_19.2.csv",
+  "sha256_tabla": "dfbc99eb90cc1010e5c777af5beaa9daa94e5ba72dcdc9ac67dc5f1a005c5d45",
+  "catalogo": {
+    "version": "19.2",
+    "sha256": "dc1639caa5501d720e280cf1cbd8fbe009884a0c9b3e6e9ed9d0c25166c3d8f4",
+    "fichero": "enterprise-attack-19.2.json"
+  },
+  "base_antes": {
+    "origen": "mitre.db de Wazuh (mitre.db)",
+    "sha256": "4dd6e0d9eba99a538293470f3437e9df8ae21f7e69d536907069fa228daf7ffe",
+    "tecnicas_con_subtecnicas": 94,
+    "subtecnicas_vigentes": 411
+  },
+  "wazuh": {
+    "directorios": [
+      "/opt/tfg/middleware/datos/fuentes/wazuh-4.14.9/ruleset-rules",
+      "/opt/tfg/middleware/datos/fuentes/wazuh-4.14.9/etc-rules"
+    ],
+    "excluidos": [
+      "0215-policy_rules.xml"
+    ]
+  },
+  "resumen": {
+    "directa_otro_padre": {
+      "identificadores_wazuh": [
+        "T1070",
+        "T1562"
+      ],
+      "num_identificadores_wazuh": 2,
+      "num_subtecnicas": 7,
+      "num_reglas": 14
+    },
+    "directa_sin_traduccion": {
+      "identificadores_wazuh": [],
+      "num_identificadores_wazuh": 0,
+      "num_subtecnicas": 0,
+      "num_reglas": 0
+    },
+    "indirecta_otro_padre": {
+      "identificadores_wazuh": [
+        "T1070.004",
+        "T1070.006",
+        "T1562.001",
+        "T1562.008"
+      ],
+      "num_identificadores_wazuh": 4,
+      "num_subtecnicas": 7,
+      "num_reglas": 40
+    },
+    "indirecta_sin_traduccion": {
+      "identificadores_wazuh": [],
+      "num_identificadores_wazuh": 0,
+      "num_subtecnicas": 0,
+      "num_reglas": 0
+    }
+  },
+  "contraste_prefijo_stix": {
+    "resumen": {
+      "directa_otro_padre": {
+        "identificadores_wazuh": [
+          "T1070",
+          "T1547",
+          "T1562"
+        ],
+        "num_identificadores_wazuh": 3,
+        "num_subtecnicas": 9,
+        "num_reglas": 18
+      },
+      "directa_sin_traduccion": {
+        "identificadores_wazuh": [
+          "T1053"
+        ],
+        "num_identificadores_wazuh": 1,
+        "num_subtecnicas": 1,
+        "num_reglas": 1
+      },
+      "indirecta_otro_padre": {
+        "identificadores_wazuh": [
+          "T1070.004",
+          "T1070.006",
+          "T1547.001",
+          "T1547.006",
+          "T1547.012",
+          "T1562.001",
+          "T1562.008"
+        ],
+        "num_identificadores_wazuh": 7,
+        "num_subtecnicas": 9,
+        "num_reglas": 52
+      },
+      "indirecta_sin_traduccion": {
+        "identificadores_wazuh": [
+          "T1053.003",
+          "T1053.005"
+        ],
+        "num_identificadores_wazuh": 2,
+        "num_subtecnicas": 1,
+        "num_reglas": 6
+      }
+    },
+    "solo_en_contraste": [
+      "directa:T1053:T1053.004:sin_traduccion",
+      "directa:T1547:T1547.011:otro_padre",
+      "directa:T1562:T1562.013:otro_padre",
+      "indirecta:T1053.003:T1053.004:sin_traduccion",
+      "indirecta:T1053.005:T1053.004:sin_traduccion",
+      "indirecta:T1547.001:T1547.011:otro_padre",
+      "indirecta:T1547.006:T1547.011:otro_padre",
+      "indirecta:T1547.012:T1547.011:otro_padre",
+      "indirecta:T1562.001:T1562.013:otro_padre",
+      "indirecta:T1562.008:T1562.013:otro_padre"
+    ],
+    "solo_en_base_wazuh": []
+  }
+}

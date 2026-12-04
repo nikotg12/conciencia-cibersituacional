@@ -1,0 +1,29 @@
+# TFG: Suricata 8.0.8 como IDS pasivo en la red interna tfg-lab (enp0s8).
+# Ruta en el SOC: /opt/tfg/suricata/docker-compose.yml
+#
+# - network_mode: host, para capturar directamente en enp0s8 (AF_PACKET). No se
+#   publica ningún puerto.
+# - Se ejecuta con el usuario de sistema «suricata» del SOC (PUID/PGID) y no con
+#   el UID 998 de la imagen, que en el SOC es systemd-network.
+# - Sin ENABLE_CRON: las reglas ET Open no se actualizan solas (conjunto
+#   congelado para que los escenarios sean reproducibles). Actualización manual:
+#     sudo docker compose run --rm suricata suricata-update
+#     sudo docker compose restart suricata
+# - log/ se monta en solo lectura en el gestor de Wazuh (/var/log/suricata).
+services:
+  suricata:
+    image: jasonish/suricata:8.0.8
+    restart: always
+    network_mode: host
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+      - SYS_NICE
+    environment:
+      - PUID=${SURICATA_UID:?Falta SURICATA_UID en .env}
+      - PGID=${SURICATA_GID:?Falta SURICATA_GID en .env}
+    command: --af-packet
+    volumes:
+      - ./etc:/etc/suricata
+      - ./lib:/var/lib/suricata
+      - ./log:/var/log/suricata

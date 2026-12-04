@@ -1,0 +1,58 @@
+{
+  "avisos": 16,
+  "tecnicas": {
+    "con_rag": {
+      "vp": 162,
+      "fp": 274,
+      "fn": 181,
+      "precision": 0.3716,
+      "exhaustividad": 0.4723,
+      "f1": 0.4159
+    },
+    "sin_rag": {
+      "vp": 99,
+      "fp": 135,
+      "fn": 244,
+      "precision": 0.4231,
+      "exhaustividad": 0.2886,
+      "f1": 0.3432
+    }
+  },
+  "latencia": {
+    "con_rag": {
+      "fragmentos": 453,
+      "fragmentos_fallidos": 5,
+      "segundos_total": 535.0,
+      "chat_mediana": 0.95,
+      "chat_p95": 1.71,
+      "chat_maximo": 2.19,
+      "tokens_entrada_max": 1720,
+      "tokens_salida_max": 133,
+      "descartes": 6
+    },
+    "sin_rag": {
+      "fragmentos": 453,
+      "fragmentos_fallidos": 3,
+      "segundos_total": 406.5,
+      "chat_mediana": 0.67,
+      "chat_p95": 1.54,
+      "chat_maximo": 2.24,
+      "tokens_entrada_max": 1583,
+      "tokens_salida_max": 143,
+      "descartes": 20
+    }
+  },
+  "fuera_de_referencia": {},
+  "iocs": {
+    "avisos": 12,
+    "stix_presentes": 1417,
+    "referencia": 1309,
+    "extraidos": 1479,
+    "vp": 1290,
+    "fp": 189,
+    "fn": 19,
+    "precision": 0.8722,
+    "exhaustividad": 0.9855,
+    "excluidos_por_tipo": 108
+  }
+}

@@ -1,0 +1,17 @@
+# TFG: desactiva el offload de la NIC de captura (enp0s8, red interna tfg-lab).
+# GRO, GSO y TSO juntan varios segmentos en un solo paquete antes de que
+# Suricata los vea; eso altera el reensamblado y la detección. LRO ya viene
+# desactivado y fijo en virtio. Se aplica en cada arranque, cuando aparece la NIC.
+[Unit]
+Description=TFG: offload desactivado en enp0s8 para Suricata
+BindsTo=sys-subsystem-net-devices-enp0s8.device
+After=sys-subsystem-net-devices-enp0s8.device
+Before=docker.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/sbin/ethtool -K enp0s8 gro off gso off tso off
+
+[Install]
+WantedBy=multi-user.target

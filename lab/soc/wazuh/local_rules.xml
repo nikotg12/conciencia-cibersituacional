@@ -1,0 +1,55 @@
+<!-- Local rules -->
+
+<!-- Modify it at your will. -->
+<!-- Copyright (C) 2015, Wazuh Inc. -->
+
+<!-- Example -->
+<group name="local,syslog,sshd,">
+
+  <!--
+  Dec 10 01:02:02 host sshd[1234]: Failed none for root from 1.1.1.1 port 1066 ssh2
+  -->
+  <rule id="100001" level="5">
+    <if_sid>5716</if_sid>
+    <srcip>1.1.1.1</srcip>
+    <description>sshd: authentication failed from IP 1.1.1.1.</description>
+    <group>authentication_failed,pci_dss_10.2.4,pci_dss_10.2.5,</group>
+  </rule>
+
+</group>
+
+<!--
+  Reglas del TFG: hacen visibles en wazuh-alerts las
+  consultas DNS y las conexiones de Sysmon, que las reglas 61650 y 61605 dejan en nivel 0.
+  Son necesarias para la correlación por IoC (escenario R6). Nivel 3 y sin mitre: no
+  afirman ninguna técnica, para no introducir falsos positivos en la correlación por técnica.
+  No llevan los grupos sysmon_event3 ni sysmon_event_22: las reglas 921xx se enganchan con
+  if_group sysmon_event3 y podría formarse un ciclo (92101 - 100102 - 92101).
+-->
+<group name="local,sysmon,tfg,">
+
+  <!-- Sysmon 22: única hija de 61650; deja el dominio en data.win.eventdata.queryName -->
+  <rule id="100100" level="3">
+    <if_sid>61650</if_sid>
+    <description>Sysmon - Event 22: consulta DNS de $(win.eventdata.image) a $(win.eventdata.queryName)</description>
+    <options>no_full_log</options>
+    <group>tfg_dns,</group>
+  </rule>
+
+  <!-- Sysmon 3: recoge las conexiones que no captura antes ninguna regla 921xx -->
+  <rule id="100101" level="3">
+    <if_sid>61605</if_sid>
+    <description>Sysmon - Event 3: conexión de $(win.eventdata.image) a $(win.eventdata.destinationIp):$(win.eventdata.destinationPort)</description>
+    <options>no_full_log</options>
+    <group>tfg_conexion,</group>
+  </rule>
+
+  <!-- PowerShell por TCP: la regla 92101 (nivel 0) se queda estas conexiones -->
+  <rule id="100102" level="3">
+    <if_sid>92101</if_sid>
+    <description>Sysmon - Event 3: PowerShell conecta con $(win.eventdata.destinationIp):$(win.eventdata.destinationPort)</description>
+    <options>no_full_log</options>
+    <group>tfg_conexion,</group>
+  </rule>
+
+</group>

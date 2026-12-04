@@ -1,0 +1,41 @@
+{
+  "settings": {"number_of_shards": 1, "number_of_replicas": 0},
+  "mappings": {
+    "dynamic": true,
+    "date_detection": false,
+    "dynamic_templates": [
+      {"cadenas": {"match_mapping_type": "string", "mapping": {"type": "keyword", "ignore_above": 1024}}}
+    ],
+    "properties": {
+      "@timestamp": {"type": "date"},
+      "event": {"properties": {"kind": {"type": "keyword"}, "dataset": {"type": "keyword"},
+        "provider": {"type": "keyword"}, "id": {"type": "keyword"},
+        "created": {"type": "date"}, "ingested": {"type": "date"}}},
+      "tags": {"type": "keyword"},
+      "source": {"properties": {"ip": {"type": "ip"}}},
+      "destination": {"properties": {"ip": {"type": "ip"}}},
+      "threat": {"properties": {
+          "enrichments": {"properties": {
+            "matched": {"properties": {
+              "atomic": {"type": "keyword"}, "field": {"type": "keyword"}, "type": {"type": "keyword"},
+              "id": {"type": "keyword"}, "index": {"type": "keyword"}, "occurred": {"type": "date"}
+            }},
+            "indicator": {"properties": {
+              "type": {"type": "keyword"}, "ip": {"type": "ip"}, "last_seen": {"type": "date"},
+              "geo": {"properties": {"country_iso_code": {"type": "keyword"}, "location": {"type": "geo_point"}}}
+            }}
+          }},
+          "technique": {"properties": {"id": {"type": "keyword"}, "name": {"type": "keyword"},
+            "subtechnique": {"properties": {"id": {"type": "keyword"}, "name": {"type": "keyword"}}}}},
+          "tactic": {"properties": {"id": {"type": "keyword"}, "name": {"type": "keyword"}}},
+          "software": {"properties": {"name": {"type": "keyword"}}},
+          "group": {"properties": {"name": {"type": "keyword"}}},
+          "feed": {"properties": {"name": {"type": "keyword"}}}
+      }},
+      "Enriquecimiento": {"properties": {
+        "metodo": {"type": "keyword"}, "fuente": {"type": "keyword"}, "id_fuente": {"type": "keyword"},
+        "version_attack": {"type": "keyword"}, "modelo": {"type": "keyword"}, "texto_origen": {"type": "keyword"}
+      }}
+    }
+  }
+}

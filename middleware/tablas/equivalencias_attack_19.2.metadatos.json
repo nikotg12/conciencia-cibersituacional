@@ -1,0 +1,53 @@
+{
+  "tabla": "equivalencias_attack_19.2.csv",
+  "sha256_tabla": "60e0dc2dad494859df83058eca51377b981bbdfafa750a6347caa8a8a3ba293f",
+  "catalogo": {
+    "version": "19.2",
+    "sha256": "dc1639caa5501d720e280cf1cbd8fbe009884a0c9b3e6e9ed9d0c25166c3d8f4",
+    "fichero": "enterprise-attack-19.2.json"
+  },
+  "fuentes": {
+    "wazuh": {
+      "directorios": [
+        "/opt/tfg/middleware/datos/fuentes/wazuh-4.14.9/ruleset-rules",
+        "/opt/tfg/middleware/datos/fuentes/wazuh-4.14.9/etc-rules"
+      ],
+      "excluidos": [
+        "0215-policy_rules.xml"
+      ],
+      "huella_sha256": "2a072fe73ad2fa1a821d444f57d17b535b126e465bb82ad563be2ab99a3713ec"
+    },
+    "et_open": {
+      "fichero": "/opt/tfg/middleware/datos/fuentes/et-open-2026-11-02/suricata.rules",
+      "sha256": "e32ce662b32cf5d616d5e42848dd179f686c40d960dc7116ccbb0c78d2a1bfed"
+    }
+  },
+  "resumen": {
+    "wazuh": {
+      "ficheros": 168,
+      "reglas_totales": 4514,
+      "reglas_con_tecnica": 1058,
+      "identificadores": 169,
+      "por_estado": {
+        "mal_formado": 1,
+        "revocada": 7,
+        "vigente": 161
+      },
+      "sin_traduccion": [
+        "$(threat.software.id)"
+      ],
+      "reglas_con_identificador_no_vigente": 44
+    },
+    "et_open": {
+      "ficheros": 1,
+      "reglas_totales": 53359,
+      "reglas_con_tecnica": 28100,
+      "identificadores": 46,
+      "por_estado": {
+        "vigente": 46
+      },
+      "sin_traduccion": [],
+      "reglas_con_identificador_no_vigente": 0
+    }
+  }
+}

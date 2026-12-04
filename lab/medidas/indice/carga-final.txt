@@ -1,0 +1,87 @@
+sáb 14 nov 2026 17:32:48 UTC
+Directorio: /opt/tfg/middleware/datos/texto_indice/20261113
+{
+  "indice": "tfg-indicadores",
+  "cargado": "2026-11-14T17:32:49.482Z",
+  "llm": {
+    "pulsos": 27,
+    "documentos": 996,
+    "reescritos": 996,
+    "creados": 0,
+    "errores": 0,
+    "por_tipo": {
+      "domain-name": 349,
+      "url": 45,
+      "file": 535,
+      "ipv4-addr": 67
+    }
+  },
+  "patron": {
+    "avisos": 16,
+    "documentos": 1488,
+    "no_validos": 0,
+    "excluidos_revision": 13,
+    "creados": 0,
+    "reescritos": 1488,
+    "errores": 0,
+    "por_tipo": {
+      "url": 66,
+      "ipv4-addr": 760,
+      "domain-name": 460,
+      "md5": 85,
+      "sha1": 22,
+      "sha256": 95
+    },
+    "con_pais": 761,
+    "con_tecnica": 1488,
+    "paises": {
+      "US": 133,
+      "CA": 12,
+      "GB": 13,
+      "NL": 21,
+      "SG": 20,
+      "HK": 39,
+      "ES": 2,
+      "JP": 22,
+      "PL": 49,
+      "CH": 1,
+      "AT": 2,
+      "RU": 3,
+      "AU": 4,
+      "IN": 4,
+      "FI": 7,
+      "MD": 1,
+      "LV": 1,
+      "GR": 1,
+      "IQ": 1,
+      "FR": 5,
+      "BR": 2,
+      "DE": 10,
+      "KR": 5,
+      "AE": 5,
+      "MY": 4,
+      "VN": 1,
+      "TH": 3,
+      "CO": 1,
+      "RO": 1,
+      "UA": 2,
+      "TR": 1,
+      "TW": 86,
+      "CN": 294,
+      "IT": 1,
+      "ID": 1,
+      "LT": 2,
+      "YE": 1
+    }
+  },
+  "documentos_en_el_indice": 59257
+}
+--- por metodo (total)
+{"hits":{"total":{"value":59257}},"aggregations":{"m":{"buckets":[{"key":"feed","doc_count":56773},{"key":"patron","doc_count":1488},{"key":"llm","doc_count":996}]}}}
+--- por feed y metodo, vigentes
+{"hits":{"total":{"value":52122}},"aggregations":{"f":{"doc_count_error_upper_bound":0,"sum_other_doc_count":0,"buckets":[{"key":"ThreatFox","doc_count":45982,"m":{"doc_count_error_upper_bound":0,"sum_other_doc_count":0,"buckets":[{"key":"feed","doc_count":45982}]}},{"key":"AlienVault OTX","doc_count":6125,"m":{"doc_count_error_upper_bound":0,"sum_other_doc_count":0,"buckets":[{"key":"feed","doc_count":5279},{"key":"llm","doc_count":846}]}},{"key":"CISA Cybersecurity Advisories","doc_count":15,"m":{"doc_count_error_upper_bound":0,"sum_other_doc_count":0,"buckets":[{"key":"patron","doc_count":15}]}}]}}}
+tfg-alertas        2502
+tfg-correlaciones    16
+tfg-descartes       423
+tfg-indicadores   59257
+

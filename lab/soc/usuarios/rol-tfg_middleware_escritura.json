@@ -1,0 +1,10 @@
+{
+  "description": "TFG: el middleware crea, escribe y lee solo en sus índices; sin borrar índices ni tocar plantillas",
+  "cluster": ["monitor"],
+  "indices": [
+    {
+      "names": ["tfg-*"],
+      "privileges": ["create_index", "auto_configure", "write", "read", "view_index_metadata"]
+    }
+  ]
+}

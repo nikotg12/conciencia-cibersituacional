@@ -1,0 +1,17 @@
+# Carga en Elasticsearch de los indicadores y descartes recogidos en las últimas 24 h.
+# Lo lanza tfg-middleware-carga.timer cada hora, después de ThreatFox (y 10) y OTX
+# (y 25). Repetir la carga no duplica (_id determinista).
+[Unit]
+Description=TFG: carga de indicadores de las últimas 24 h (cada hora, a y 45)
+Documentation=file:///opt/tfg/middleware/README.md
+After=network-online.target time-sync.target docker.service
+
+[Service]
+Type=oneshot
+User=tfg-middleware
+Group=tfg-middleware
+WorkingDirectory=/opt/tfg/middleware
+Environment=PYTHONPATH=src PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+EnvironmentFile=-/opt/tfg/middleware/.env
+TimeoutStartSec=15min
+ExecStart=/opt/tfg/middleware/.venv/bin/python -m tfg_middleware.carga --ultimas-horas 24

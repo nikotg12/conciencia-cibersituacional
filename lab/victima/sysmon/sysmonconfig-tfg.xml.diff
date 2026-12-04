@@ -1,0 +1,78 @@
+--- sysmonconfig-15.21.xml
++++ sysmonconfig-tfg.xml
+@@ -1838,10 +1838,10 @@
+         <!--Adobe:License utility-->
+         <Image condition="end with">C:\Program Files (x86)\Common Files\Adobe\OOBE\PDApp\UWA\updaterstartuputility.exe</Image>
+         <ParentImage condition="is">C:\Program Files (x86)\Common Files\Adobe\OOBE\PDApp\UWA\updaterstartuputility.exe</ParentImage>
+-        <ParentCommandLine condition="is">&#34;C:\Program Files\Microsoft Monitoring Agent\Agent\MonitoringHost.exe&#34; -Embedding</ParentCommandLine>
++        <ParentCommandLine condition="is">"C:\Program Files\Microsoft Monitoring Agent\Agent\MonitoringHost.exe" -Embedding</ParentCommandLine>
+         <Rule groupRelation="and">
+           <ParentImage condition="is">C:\Program Files\Microsoft Monitoring Agent\Agent\MonitoringHost.exe</ParentImage>
+-          <CommandLine condition="is">&#34;C:\Windows\system32\cscript.exe&#34; /nologo &#34;MonitorKnowledgeDiscovery.vbs&#34;</CommandLine>
++          <CommandLine condition="is">"C:\Windows\system32\cscript.exe" /nologo "MonitorKnowledgeDiscovery.vbs"</CommandLine>
+           <!--Microsoft Sentinel SIEM agent, based on MOM - thanks d4ph1l-->
+         </Rule>
+         <ParentImage condition="end with">C:\Program Files (x86)\Cisco\Cisco AnyConnect Secure Mobility Client\vpnagent.exe</ParentImage>
+@@ -1879,9 +1879,9 @@
+         <ParentImage condition="end with">C:\Program Files (x86)\Dropbox\Update\DropboxUpdate.exe</ParentImage>
+         <Image condition="is">C:\Program Files\ESET\ESET Nod32 Antivirus\ekrn.exe</Image>
+         <!--Credit d4ph1l -->
+-        <CommandLine condition="begin with">&#34;C:\Program Files (x86)\Google\Chrome\Application\chrome.exe&#34; --type=</CommandLine>
++        <CommandLine condition="begin with">"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe" --type=</CommandLine>
+         <!--Google:Chrome: massive command-line arguments-->
+-        <CommandLine condition="begin with">&#34;C:\Program Files\Google\Chrome\Application\chrome.exe&#34; --type=</CommandLine>
++        <CommandLine condition="begin with">"C:\Program Files\Google\Chrome\Application\chrome.exe" --type=</CommandLine>
+         <!--Google:Chrome: massive command-line arguments-->
+         <Image condition="begin with">C:\Program Files (x86)\Google\Update\</Image>
+         <!--Google:Chrome: Updater-->
+@@ -1909,9 +1909,9 @@
+         <!--Microsoft:Office: Background process-->
+         <Image condition="is">C:\Program Files\Common Files\Microsoft Shared\OfficeSoftwareProtectionPlatform\OSPPSVC.EXE</Image>
+         <!--Microsoft:Office: Background process-->
+-        <CommandLine condition="begin with">&#34;C:\Program Files\Mozilla Firefox\plugin-container.exe&#34; --channel</CommandLine>
++        <CommandLine condition="begin with">"C:\Program Files\Mozilla Firefox\plugin-container.exe" --channel</CommandLine>
+         <!-- Mozilla:Firefox: Large command-line arguments | Credit @Darkbat91 -->
+-        <CommandLine condition="begin with">&#34;C:\Program Files (x86)\Mozilla Firefox\plugin-container.exe&#34; --channel</CommandLine>
++        <CommandLine condition="begin with">"C:\Program Files (x86)\Mozilla Firefox\plugin-container.exe" --channel</CommandLine>
+         <!-- Mozilla:Firefox: Large command-line arguments | Credit @Darkbat91 -->
+         <Image condition="contains all"> C:\Users\;\AppData\Local\Microsoft\OneDrive;\FileCoAuth.exe</Image>
+         <Image condition="is">C:\Program Files (x86)\Sophos\Sophos Anti-Virus\Web Intelligence\swi_service.exe</Image>
+@@ -3184,7 +3184,7 @@
+       </DnsQuery>
+     </RuleGroup>
+     <RuleGroup groupRelation="or" name="">
+-      <ClipboardChange onmatch="include"/>
++      <ClipboardChange onmatch="include" />
+     </RuleGroup>
+     <RuleGroup groupRelation="or" name="">
+       <ProcessTampering onmatch="exclude">
+@@ -3566,6 +3566,20 @@
+     </RuleGroup>
+     <RuleGroup groupRelation="or" name="">
+       <NetworkConnect onmatch="exclude">
++        <!--tfg: sin el agente de Wazuh (1514, 1515) ni NTP (123) hacia el SOC-->
++        <Rule groupRelation="and" name="tfg_evento3_agente_ntp">
++          <DestinationIp condition="is">10.10.10.10</DestinationIp>
++          <DestinationPort condition="is any">1514;1515;123</DestinationPort>
++        </Rule>
++        <!--tfg: sin mDNS de svchost ni NetBIOS de System (ruido de la red local)-->
++        <Rule groupRelation="and" name="tfg_evento3_mdns">
++          <Image condition="end with">\svchost.exe</Image>
++          <DestinationPort condition="is">5353</DestinationPort>
++        </Rule>
++        <Rule groupRelation="and" name="tfg_evento3_netbios">
++          <Image condition="is">System</Image>
++          <DestinationPort condition="is any">137;138</DestinationPort>
++        </Rule>
+         <Image condition="end with">AppData\Roaming\Dropbox\bin\Dropbox.exe</Image>
+         <!--Dropbox-->
+         <Image condition="end with">winlogbeat.exe</Image>
+@@ -3633,6 +3647,8 @@
+     </RuleGroup>
+     <RuleGroup groupRelation="or" name="">
+       <NetworkConnect onmatch="include">
++        <!--tfg: destino en la red del laboratorio (10.10.10.0/24)-->
++        <DestinationIp condition="begin with" name="tfg_evento3_laboratorio">10.10.10.</DestinationIp>
+         <!--3rd Party Remote Management tools-->
+         <Image condition="image" name="technique_id=T1021,technique_name=Remote Services">vnc.exe</Image>
+         <!-- VNC client | Credit @Cyb3rOps -->

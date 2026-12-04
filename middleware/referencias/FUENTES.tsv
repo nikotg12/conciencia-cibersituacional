@@ -1,0 +1,9 @@
+fichero	url	descargado_utc	last_modified	etag
+dbip-country-lite-2026-11.csv.gz	https://download.db-ip.com/free/dbip-country-lite-2026-11.csv.gz	2026-11-08T19:52:13Z	Sun, 01 Nov 2026 07:41:33 GMT	"6ae6ed2d-468b31"
+iana-ipv4-special-registry-1.csv	https://www.iana.org/assignments/iana-ipv4-special-registry/iana-ipv4-special-registry-1.csv	2026-11-08T19:52:14Z	Tue, 13 Oct 2026 20:07:19 GMT	
+iana-ipv6-special-registry-1.csv	https://www.iana.org/assignments/iana-ipv6-special-registry/iana-ipv6-special-registry-1.csv	2026-11-08T19:52:14Z	Tue, 13 Oct 2026 20:07:01 GMT	
+cloudflare-ips.json	https://api.cloudflare.com/client/v4/ips	2026-11-08T19:52:14Z		"38f79d050aa027e3be3865e495dcc9bc"
+aws-ip-ranges.json	https://ip-ranges.amazonaws.com/ip-ranges.json	2026-11-08T19:52:14Z	Sun, 08 Nov 2026 19:29:06 GMT	"60b2ee26d541f66cbe123434a341ad57"
+fastly-public-ip-list.json	https://api.fastly.com/public-ip-list	2026-11-08T19:52:14Z		
+tranco-94P72.json	https://tranco-list.eu/api/lists/id/94P72	2026-11-08T19:52:14Z		
+tranco-94P72-1000000.csv	https://tranco-list.eu/download/94P72/1000000	2026-11-08T19:52:15Z	Sun, 08 Nov 2026 05:01:06 GMT	

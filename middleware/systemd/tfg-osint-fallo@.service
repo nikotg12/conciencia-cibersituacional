@@ -1,0 +1,34 @@
+# Registro de fallos. Lo lanza OnFailure= de cada servicio tfg-osint-*;
+# %i es la unidad que falló. Añade una línea JSON a datos/registro/fallos.jsonl.
+[Unit]
+Description=TFG: registro del fallo de %i
+
+[Service]
+Type=oneshot
+User=tfg-middleware
+Group=tfg-middleware
+UMask=0027
+ExecStart=/opt/tfg/middleware/scripts/registrar_fallo.sh %i
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/tfg/middleware/datos/registro
+InaccessiblePaths=-/opt/tfg/wazuh-docker -/opt/tfg/elastic -/opt/tfg/suricata -/opt/tfg/usuarios -/opt/tfg/middleware/secretos
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+PrivateNetwork=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+RestrictAddressFamilies=AF_UNIX
+RestrictNamespaces=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+CapabilityBoundingSet=
+SystemCallArchitectures=native
+SystemCallFilter=@system-service

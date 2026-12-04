@@ -1,0 +1,15 @@
+# TFG — /etc/systemd/system/tfg-docker-user.service
+# Carga las reglas de DOCKER-USER antes de que Docker active el reenvío y
+# arranque los contenedores, para que no haya ningún momento sin ellas.
+[Unit]
+Description=TFG: reglas DOCKER-USER (sin reenvio entre tfg-lab y la NAT)
+Before=docker.service
+After=network-pre.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/tfg-docker-user.sh
+
+[Install]
+WantedBy=docker.service

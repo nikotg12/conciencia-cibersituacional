@@ -1,0 +1,57 @@
+{
+  "pulsos_sin_tecnica": 29,
+  "con_al_menos_una_valida": 27,
+  "indicadores_de_los_pulsos": 1156,
+  "indicadores_con_tecnica_llm": 1044,
+  "tecnicas_por_pulso_mediana": 4,
+  "tecnicas_distintas": 59,
+  "tecnicas_mas_frecuentes": [
+    [
+      "T1566",
+      13
+    ],
+    [
+      "T1059",
+      8
+    ],
+    [
+      "T1598",
+      5
+    ],
+    [
+      "T1078",
+      5
+    ],
+    [
+      "T1574",
+      4
+    ],
+    [
+      "T1203",
+      4
+    ],
+    [
+      "T1027",
+      4
+    ],
+    [
+      "T1584",
+      4
+    ],
+    [
+      "T1588",
+      3
+    ],
+    [
+      "T1684",
+      3
+    ]
+  ],
+  "familia_llm": 13,
+  "actor_llm": 5,
+  "descartes": {},
+  "fragmentos_fallidos": 0,
+  "chat_mediana_s": 1.27,
+  "chat_maximo_s": 7.93,
+  "modelo": "qwen3.5:9b"
+}

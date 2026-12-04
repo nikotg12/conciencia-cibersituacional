@@ -1,0 +1,13 @@
+# Ciclo de alertas y correlación cada 60 s (desde el inicio del anterior).
+[Unit]
+Description=TFG: ciclo de alertas y correlación (cada 60 s)
+
+[Timer]
+# El primero, 1 min después de activar el temporizador (al arrancar, da tiempo a Elastic y Wazuh).
+OnActiveSec=1min
+OnUnitActiveSec=60s
+AccuracySec=1s
+Unit=tfg-middleware-ciclo.service
+
+[Install]
+WantedBy=timers.target

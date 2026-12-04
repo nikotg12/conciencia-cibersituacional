@@ -1,0 +1,29 @@
+=== 2026-11-13T17:04:02Z  ventana [2026-11-13T16:32:00Z, 2026-11-13T17:02:00Z]
+--- documentos por indice
+tfg-alertas        2075
+tfg-correlaciones    10
+tfg-descartes       423
+tfg-indicadores   56396
+
+--- indicadores por metodo
+{"hits":{"total":{"value":56396}},"aggregations":{"m":{"buckets":[{"key":"feed","doc_count":54019},{"key":"patron","doc_count":1488},{"key":"llm","doc_count":889}]}}}
+--- Wazuh: alertas en la ventana por regla
+{"hits":{"total":{"value":56}},"aggregations":{"r":{"buckets":[{"key":"92154","doc_count":14,"t":{"doc_count_error_upper_bound":0,"sum_other_doc_count":0,"buckets":[{"key":"T1053.005","doc_count":14}]},"n":{"value":4.0}},{"key":"92200","doc_count":9,"t":{"doc_count_error_upper_bound":0,"sum_other_doc_count":0,"buckets":[{"key":"T1059","doc_count":9},{"key":"T1105","doc_count":9}]},"n":{"value":6.0}},{"key":"100100","doc_count":7,"t":{"doc_count_error_upper_bound":0,"sum_other_doc_count":0,"buckets":[]},"n":{"value":3.0}},{"key":"92217","doc_count":5,"t":{"doc_count_error_upper_bound":0,"sum_other_doc_count":0,"buckets":[{"key":"T1570","doc_count":5}]},"n":{"value":6.0}},{"key":"60608","doc_count":4,"t":{"doc_count_error_upper_bound":0,"sum_other_doc_count":0,"buckets":[]},"n":{"value":4.0}},{"key":"61104","doc_count":4,"t":{"doc_count_error_upper_bound":0,"sum_other_doc_count":0,"buckets":[]},"n":{"value":3.0}},{"key":"92052","doc_count":2,"t":{"doc_count_error_upper_bound":0,"sum_other_doc_count":0,"buckets":[{"key":"T1059.003","doc_count":2}]},"n":{"value":4.0}},{"key":"92205","doc_count":2,"t":{"doc_count_error_upper_bound":0,"sum_other_doc_count":0,"buckets":[{"key":"T1105","doc_count":2}]},"n":{"value":9.0}},{"key":"60702","doc_count":1,"t":{"doc_count_error_upper_bound":0,"sum_other_doc_count":0,"buckets":[]},"n":{"value":5.0}},{"key":"60798","doc_count":1,"t":{"doc_count_error_upper_bound":0,"sum_other_doc_count":0,"buckets":[]},"n":{"value":3.0}},{"key":"60805","doc_count":1,"t":{"doc_count_error_upper_bound":0,"sum_other_doc_count":0,"buckets":[]},"n":{"value":3.0}},{"key":"60807","doc_count":1,"t":{"doc_count_error_upper_bound":0,"sum_other_doc_count":0,"buckets":[]},"n":{"value":3.0}},{"key":"60808","doc_count":1,"t":{"doc_count_error_upper_bound":0,"sum_other_doc_count":0,"buckets":[]},"n":{"value":3.0}},{"key":"60809","doc_count":1,"t":{"doc_count_error_upper_bound":0,"sum_other_doc_count":0,"buckets":[]},"n":{"value":3.0}},{"key":"92021","doc_count":1,"t":{"doc_count_error_upper_bound":0,"sum_other_doc_count":0,"buckets":[{"key":"T1070.004","doc_count":1}]},"n":{"value":3.0}},{"key":"92213","doc_count":1,"t":{"doc_count_error_upper_bound":0,"sum_other_doc_count":0,"buckets":[{"key":"T1105","doc_count":1}]},"n":{"value":15.0}},{"key":"92910","doc_count":1,"t":{"doc_count_error_upper_bound":0,"sum_other_doc_count":0,"buckets":[{"key":"T1055","doc_count":1}]},"n":{"value":12.0}}]}}}
+--- tfg-alertas creadas en la ventana (event.created) por regla
+{"hits":{"total":{"value":56}},"aggregations":{"r":{"buckets":[{"key":"92154","doc_count":14},{"key":"92200","doc_count":9},{"key":"100100","doc_count":7},{"key":"92217","doc_count":5},{"key":"60608","doc_count":4},{"key":"61104","doc_count":4},{"key":"92052","doc_count":2},{"key":"92205","doc_count":2},{"key":"60702","doc_count":1},{"key":"60798","doc_count":1},{"key":"60805","doc_count":1},{"key":"60807","doc_count":1},{"key":"60808","doc_count":1},{"key":"60809","doc_count":1},{"key":"92021","doc_count":1},{"key":"92213","doc_count":1},{"key":"92910","doc_count":1}]}}}
+--- tfg-correlaciones creadas en la ventana
+{"hits":{"total":{"value":0}}}
+--- servicios de feeds y carga desde 2026-11-13T16:32:00Z
+[tfg-osint-threatfox]
+[tfg-osint-otx]
+[tfg-osint-cisa-rss]
+[tfg-middleware-carga]
+2026-11-13T16:45:04+00:00 tfg-soc systemd[1]: Starting tfg-middleware-carga.service - TFG: carga de indicadores de las últimas 24 h (cada hora, a y 45)...
+2026-11-13T16:45:04+00:00 tfg-soc python[12981]: 2026-11-13 16:45:04,165 INFO tfg_middleware.carga: Solo ficheros recogidos desde 2026-11-12T16:45:04Z
+2026-11-13T16:45:04+00:00 tfg-soc python[12981]: 2026-11-13 16:45:04,750 INFO tfg_middleware.carga: otx/2026/11/13/otx-subscribed-20261113T162514.568162Z.indicadores.jsonl → tfg-indicadores: 564 líneas, 184 creados, 380 reescritos, 0 errores
+2026-11-13T16:45:04+00:00 tfg-soc python[12981]: 2026-11-13 16:45:04,756 INFO tfg_middleware.carga: tfg-indicadores: 564 líneas, 184 creados, 380 reescritos, 0 errores; 56396 documentos en el índice
+2026-11-13T16:45:04+00:00 tfg-soc python[12981]: 2026-11-13 16:45:04,797 INFO tfg_middleware.carga: otx/2026/11/13/otx-subscribed-20261113T162514.568162Z.descartes.jsonl → tfg-descartes: 72 líneas, 28 creados, 44 reescritos, 0 errores
+2026-11-13T16:45:04+00:00 tfg-soc python[12981]: 2026-11-13 16:45:04,804 INFO tfg_middleware.carga: tfg-descartes: 72 líneas, 28 creados, 44 reescritos, 0 errores; 423 documentos en el índice
+2026-11-13T16:45:04+00:00 tfg-soc systemd[1]: tfg-middleware-carga.service: Deactivated successfully.
+2026-11-13T16:45:04+00:00 tfg-soc systemd[1]: Finished tfg-middleware-carga.service - TFG: carga de indicadores de las últimas 24 h (cada hora, a y 45).
+[ciclo] ejecuciones: 31  fallos: 0

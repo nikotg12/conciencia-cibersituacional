@@ -1,0 +1,87 @@
+2026-11-13T17:12:32.092000Z 92052 4 ['T1059'] regla_wazuh ev-wz=1.02 wz-ix=42.935269 {"file": {"hash": {"sha1": "a80c0c7fa18b61b33f34ebdfa6b5927dc6344fa8", "md5": "040194d8b98280c088c5b435eda3dd1f", "sha25
+2026-11-13T17:12:32.166000Z 92041 10 ['T1027', 'T1112'] regla_wazuh ev-wz=1.025 wz-ix=42.856425 {"file": {"hash": {"sha1": "3922b8843f27eec9bed40f54c888d683340e61f8", "md5": "f6e3559ddddccc843a12cfd50178c554", "sha25
+2026-11-13T17:12:32.180000Z 92302 6 ['T1547'] regla_wazuh ev-wz=1.011 wz-ix=42.856574 {}
+2026-11-13T17:12:53.686000Z 92052 4 ['T1059'] regla_wazuh ev-wz=0.828 wz-ix=21.533755 {"file": {"hash": {"sha1": "a80c0c7fa18b61b33f34ebdfa6b5927dc6344fa8", "md5": "040194d8b98280c088c5b435eda3dd1f", "sha25
+2026-11-13T17:12:53.726000Z 92036 3 ['T1059', 'T1574'] regla_wazuh ev-wz=0.788 wz-ix=21.53388 {"file": {"hash": {"sha1": "3b0f836c81f49026ddde7d86e4c2f4d17ed6d71f", "md5": "8a1e71312bd2aae202652113049cdbd1", "sha25
+2026-11-13T17:12:53.755000Z 92040 12 ['T1136'] regla_wazuh ev-wz=0.76 wz-ix=21.532996 {"file": {"hash": {"sha1": "86168820522623d98038e48820529755755bc847", "md5": "158db954503c803c0840dd424fb608f8", "sha25
+2026-11-13T17:12:54.798000Z 60160 5 ['T1484'] regla_wazuh ev-wz=0.0 wz-ix=21.250091 {}
+2026-11-13T17:12:54.814000Z 60109 8 ['T1098'] regla_wazuh ev-wz=0.0 wz-ix=21.234163 {}
+2026-11-13T17:12:54.829000Z 60109 8 ['T1098'] regla_wazuh ev-wz=0.0 wz-ix=21.219229 {}
+2026-11-13T17:12:54.845000Z 60110 8 ['T1098'] regla_wazuh ev-wz=0.0 wz-ix=21.203294 {}
+2026-11-13T17:12:54.876000Z 60170 5 ['T1484'] regla_wazuh ev-wz=0.0 wz-ix=21.172356 {}
+2026-11-13T17:13:00.390000Z 92154 4 ['T1053'] regla_wazuh ev-wz=1.073 wz-ix=14.58557 {"file": {"hash": {"sha1": "bf09e52372cf6663743a6fc58fcdb75d7551cd64", "md5": "df9e41ff2cf7430b4a29b24bb86ab7b0", "sha25
+2026-11-13T17:13:00.832000Z 92154 4 ['T1053'] regla_wazuh ev-wz=0.631 wz-ix=14.585447 {"file": {"hash": {"sha1": "9a8680ad5b2a8a03cd76eca9c59903b32491b01f", "md5": "37caf4c00f4781439b95891b3ad80285", "sha25
+2026-11-13T17:13:01.818000Z 92154 4 ['T1053'] regla_wazuh ev-wz=0.703 wz-ix=13.527722 {"file": {"hash": {"sha1": "bf09e52372cf6663743a6fc58fcdb75d7551cd64", "md5": "df9e41ff2cf7430b4a29b24bb86ab7b0", "sha25
+2026-11-13T17:13:01.998000Z 92154 4 ['T1053'] regla_wazuh ev-wz=0.523 wz-ix=13.527829 {"file": {"hash": {"sha1": "bf09e52372cf6663743a6fc58fcdb75d7551cd64", "md5": "df9e41ff2cf7430b4a29b24bb86ab7b0", "sha25
+2026-11-13T17:13:02.012000Z 92154 4 ['T1053'] regla_wazuh ev-wz=0.509 wz-ix=13.527928 {"file": {"hash": {"sha1": "bf09e52372cf6663743a6fc58fcdb75d7551cd64", "md5": "df9e41ff2cf7430b4a29b24bb86ab7b0", "sha25
+2026-11-13T17:13:02.782000Z 92154 4 ['T1053'] regla_wazuh ev-wz=0.767 wz-ix=12.500081 {"file": {"hash": {"sha1": "bf09e52372cf6663743a6fc58fcdb75d7551cd64", "md5": "df9e41ff2cf7430b4a29b24bb86ab7b0", "sha25
+2026-11-13T17:13:03.200000Z 60608 4 None sin_tecnica ev-wz=0.0 wz-ix=12.849001 {}
+2026-11-13T17:13:05.081000Z 92154 4 ['T1053'] regla_wazuh ev-wz=1.321 wz-ix=9.647203 {"file": {"hash": {"sha1": "bf09e52372cf6663743a6fc58fcdb75d7551cd64", "md5": "df9e41ff2cf7430b4a29b24bb86ab7b0", "sha25
+2026-11-13T17:13:14.243000Z 92052 4 ['T1059'] regla_wazuh ev-wz=0.916 wz-ix=61.870297 {"file": {"hash": {"sha1": "a80c0c7fa18b61b33f34ebdfa6b5927dc6344fa8", "md5": "040194d8b98280c088c5b435eda3dd1f", "sha25
+2026-11-13T17:13:14.290000Z 92032 3 ['T1059', 'T1087'] regla_wazuh ev-wz=1.015 wz-ix=61.724393 {"file": {"hash": {"sha1": "9a94358589415f3a0d74b11c42e82e42de87b798", "md5": "633707588158f360b4f93b6bd9a92342", "sha25
+2026-11-13T17:13:14.324000Z 63104 5 ['T1070'] regla_wazuh ev-wz=0.0 wz-ix=62.705208 {}
+2026-11-13T17:13:33.641000Z 92154 4 ['T1053'] regla_wazuh ev-wz=1.006 wz-ix=42.382546 {"file": {"hash": {"sha1": "bf09e52372cf6663743a6fc58fcdb75d7551cd64", "md5": "df9e41ff2cf7430b4a29b24bb86ab7b0", "sha25
+2026-11-13T17:13:33.658000Z 60642 3 None sin_tecnica ev-wz=0.0 wz-ix=43.371468 {}
+2026-11-13T17:13:35.347000Z 92027 4 ['T1059'] regla_wazuh ev-wz=1.058 wz-ix=40.624766 {"file": {"hash": {"sha1": "e6a9f4477b2c5e4915a93524a00d85346c314182", "md5": "72b6875643f7daa7299362d10aa44e3a", "sha25
+2026-11-13T17:13:35.899000Z 92213 15 ['T1105'] regla_wazuh ev-wz=0.561 wz-ix=40.569872 {}
+2026-11-13T17:14:08.724000Z 92154 4 ['T1053'] regla_wazuh ev-wz=1.021 wz-ix=68.334148 {"file": {"hash": {"sha1": "bf09e52372cf6663743a6fc58fcdb75d7551cd64", "md5": "df9e41ff2cf7430b4a29b24bb86ab7b0", "sha25
+2026-11-13T17:14:53.097000Z 11 4 None sin_tecnica ev-wz=0.954 wz-ix=24.028262 {}
+2026-11-13T17:16:22.718000Z 92154 4 ['T1053'] regla_wazuh ev-wz=1.01 wz-ix=56.333267 {"file": {"hash": {"sha1": "bf09e52372cf6663743a6fc58fcdb75d7551cd64", "md5": "df9e41ff2cf7430b4a29b24bb86ab7b0", "sha25
+2026-11-13T17:16:37.969000Z 92217 6 ['T1570'] regla_wazuh ev-wz=0.904 wz-ix=41.188435 {}
+2026-11-13T17:16:38.004000Z 92217 6 ['T1570'] regla_wazuh ev-wz=0.9 wz-ix=41.157579 {}
+2026-11-13T17:16:44.676000Z 92154 4 ['T1053'] regla_wazuh ev-wz=1.01 wz-ix=34.375762 {"file": {"hash": {"sha1": "bf09e52372cf6663743a6fc58fcdb75d7551cd64", "md5": "df9e41ff2cf7430b4a29b24bb86ab7b0", "sha25
+2026-11-13T17:16:50.442000Z 100100 3 None sin_tecnica ev-wz=4.13 wz-ix=25.489891 {"dns": {"question": {"name": "ecs.office.com"}}}
+2026-11-13T17:16:54.819000Z 100100 3 None sin_tecnica ev-wz=4.122 wz-ix=21.120995 {"dns": {"question": {"name": "tfg-victima"}}}
+2026-11-13T17:17:02.607000Z 100100 3 None sin_tecnica ev-wz=4.085 wz-ix=13.370521 {"dns": {"question": {"name": "tfg-victima"}}}
+2026-11-13T17:17:03.806000Z 92205 9 ['T1105'] regla_wazuh ev-wz=0.686 wz-ix=15.57012 {}
+2026-11-13T17:17:04.600000Z 92021 3 ['T1070'] regla_wazuh ev-wz=1.021 wz-ix=14.441236 {"file": {"hash": {"sha1": "e6a9f4477b2c5e4915a93524a00d85346c314182", "md5": "72b6875643f7daa7299362d10aa44e3a", "sha25
+2026-11-13T17:17:04.674000Z 92205 9 ['T1105'] regla_wazuh ev-wz=0.947 wz-ix=14.44137 {}
+2026-11-13T17:17:05.685000Z 100100 3 None sin_tecnica ev-wz=4.724 wz-ix=9.653631 {"dns": {"question": {"name": "wpad"}}}
+2026-11-13T17:17:16.541000Z 92154 4 ['T1053'] regla_wazuh ev-wz=1.127 wz-ix=63.367995 {"file": {"hash": {"sha1": "bf09e52372cf6663743a6fc58fcdb75d7551cd64", "md5": "df9e41ff2cf7430b4a29b24bb86ab7b0", "sha25
+2026-11-13T17:17:45.124000Z 92154 4 ['T1053'] regla_wazuh ev-wz=0.239 wz-ix=35.6731 {"file": {"hash": {"sha1": "bf09e52372cf6663743a6fc58fcdb75d7551cd64", "md5": "df9e41ff2cf7430b4a29b24bb86ab7b0", "sha25
+2026-11-13T17:17:45.136000Z 92154 4 ['T1053'] regla_wazuh ev-wz=0.242 wz-ix=35.658199 {"file": {"hash": {"sha1": "bf09e52372cf6663743a6fc58fcdb75d7551cd64", "md5": "df9e41ff2cf7430b4a29b24bb86ab7b0", "sha25
+2026-11-13T17:17:59.822000Z 100100 3 None sin_tecnica ev-wz=5.004 wz-ix=16.210297 {"dns": {"question": {"name": "ecs.office.com"}}}
+2026-11-13T17:19:13.607000Z 92052 4 ['T1059'] regla_wazuh ev-wz=1.012 wz-ix=68.43813 {"file": {"hash": {"sha1": "a80c0c7fa18b61b33f34ebdfa6b5927dc6344fa8", "md5": "040194d8b98280c088c5b435eda3dd1f", "sha25
+2026-11-13T17:19:14.096000Z 92154 4 ['T1053'] regla_wazuh ev-wz=0.564 wz-ix=68.39723 {"file": {"hash": {"sha1": "bf09e52372cf6663743a6fc58fcdb75d7551cd64", "md5": "df9e41ff2cf7430b4a29b24bb86ab7b0", "sha25
+2026-11-13T17:19:14.175000Z 92154 4 ['T1053'] regla_wazuh ev-wz=0.793 wz-ix=68.089327 {"file": {"hash": {"sha1": "bf09e52372cf6663743a6fc58fcdb75d7551cd64", "md5": "df9e41ff2cf7430b4a29b24bb86ab7b0", "sha25
+2026-11-13T17:19:14.242000Z 92154 4 ['T1053'] regla_wazuh ev-wz=1.009 wz-ix=67.806441 {"file": {"hash": {"sha1": "bf09e52372cf6663743a6fc58fcdb75d7551cd64", "md5": "df9e41ff2cf7430b4a29b24bb86ab7b0", "sha25
+2026-11-13T17:19:18.027000Z 92154 4 ['T1053'] regla_wazuh ev-wz=1.008 wz-ix=64.022541 {"file": {"hash": {"sha1": "bf09e52372cf6663743a6fc58fcdb75d7551cd64", "md5": "df9e41ff2cf7430b4a29b24bb86ab7b0", "sha25
+2026-11-13T17:20:04.498000Z 100100 3 None sin_tecnica ev-wz=5.08 wz-ix=74.471654 {"dns": {"question": {"name": "ecs.office.com"}}}
+2026-11-13T17:20:14.111000Z 92052 4 ['T1059'] regla_wazuh ev-wz=0.823 wz-ix=69.115809 {"file": {"hash": {"sha1": "a80c0c7fa18b61b33f34ebdfa6b5927dc6344fa8", "md5": "040194d8b98280c088c5b435eda3dd1f", "sha25
+2026-11-13T17:20:23.796000Z 92200 6 ['T1059', 'T1105'] regla_wazuh ev-wz=1.025 wz-ix=59.228914 {}
+2026-11-13T17:20:23.801000Z 92217 6 ['T1570'] regla_wazuh ev-wz=1.038 wz-ix=59.211012 {}
+2026-11-13T17:20:23.806000Z 92200 6 ['T1059', 'T1105'] regla_wazuh ev-wz=1.047 wz-ix=59.197104 {}
+2026-11-13T17:20:23.807000Z 92200 6 ['T1059', 'T1105'] regla_wazuh ev-wz=1.052 wz-ix=59.191241 {}
+2026-11-13T17:20:23.810000Z 92200 6 ['T1059', 'T1105'] regla_wazuh ev-wz=1.064 wz-ix=59.176375 {}
+2026-11-13T17:20:23.814000Z 92200 6 ['T1059', 'T1105'] regla_wazuh ev-wz=1.065 wz-ix=59.171478 {}
+2026-11-13T17:20:23.822000Z 92200 6 ['T1059', 'T1105'] regla_wazuh ev-wz=1.075 wz-ix=59.153574 {}
+2026-11-13T17:20:23.827000Z 92200 6 ['T1059', 'T1105'] regla_wazuh ev-wz=1.083 wz-ix=59.140736 {}
+2026-11-13T17:20:23.837000Z 92200 6 ['T1059', 'T1105'] regla_wazuh ev-wz=1.081 wz-ix=59.132861 {}
+2026-11-13T17:20:23.843000Z 92200 6 ['T1059', 'T1105'] regla_wazuh ev-wz=1.08 wz-ix=59.127975 {}
+2026-11-13T17:20:24.241000Z 92213 15 ['T1105'] regla_wazuh ev-wz=0.846 wz-ix=58.9641 {}
+2026-11-13T17:20:26.875000Z 61104 3 None sin_tecnica ev-wz=0.0 wz-ix=57.176166 {}
+2026-11-13T17:20:27.595000Z 60805 3 None sin_tecnica ev-wz=0.0 wz-ix=56.456224 {}
+2026-11-13T17:20:27.636000Z 60807 3 None sin_tecnica ev-wz=0.0 wz-ix=56.415298 {}
+2026-11-13T17:20:27.665000Z 60808 3 None sin_tecnica ev-wz=0.0 wz-ix=56.386353 {}
+2026-11-13T17:20:27.702000Z 60809 3 None sin_tecnica ev-wz=0.0 wz-ix=56.349407 {}
+2026-11-13T17:20:27.735000Z 60798 3 None sin_tecnica ev-wz=0.0 wz-ix=56.31646 {}
+2026-11-13T17:20:32.193000Z 92154 4 ['T1053'] regla_wazuh ev-wz=0.817 wz-ix=51.041541 {"file": {"hash": {"sha1": "bf09e52372cf6663743a6fc58fcdb75d7551cd64", "md5": "df9e41ff2cf7430b4a29b24bb86ab7b0", "sha25
+2026-11-13T17:20:32.603000Z 92154 4 ['T1053'] regla_wazuh ev-wz=0.467 wz-ix=50.981642 {"file": {"hash": {"sha1": "9a8680ad5b2a8a03cd76eca9c59903b32491b01f", "md5": "37caf4c00f4781439b95891b3ad80285", "sha25
+2026-11-13T17:20:41.083000Z 100100 3 None sin_tecnica ev-wz=3.288 wz-ix=39.680858 {"dns": {"question": {"name": "oneclient.sfx.ms"}}}
+2026-11-13T17:20:58.729000Z 100100 3 None sin_tecnica ev-wz=5.005 wz-ix=20.317957 {"dns": {"question": {"name": "ecs.office.com"}}}
+2026-11-13T17:21:14.789000Z 92154 4 ['T1053'] regla_wazuh ev-wz=0.872 wz-ix=9.332255 {"file": {"hash": {"sha1": "bf09e52372cf6663743a6fc58fcdb75d7551cd64", "md5": "df9e41ff2cf7430b4a29b24bb86ab7b0", "sha25
+2026-11-13T17:21:14.911000Z 92154 4 ['T1053'] regla_wazuh ev-wz=0.756 wz-ix=9.326433 {"file": {"hash": {"sha1": "bf09e52372cf6663743a6fc58fcdb75d7551cd64", "md5": "df9e41ff2cf7430b4a29b24bb86ab7b0", "sha25
+2026-11-13T17:21:16.379000Z 92154 4 ['T1053'] regla_wazuh ev-wz=1.018 wz-ix=7.596568 {"file": {"hash": {"sha1": "bf09e52372cf6663743a6fc58fcdb75d7551cd64", "md5": "df9e41ff2cf7430b4a29b24bb86ab7b0", "sha25
+2026-11-13T17:21:32.927000Z 61104 3 None sin_tecnica ev-wz=0.0 wz-ix=52.134796 {}
+2026-11-13T17:21:38.077000Z 92154 4 ['T1053'] regla_wazuh ev-wz=1.013 wz-ix=45.971874 {"file": {"hash": {"sha1": "bf09e52372cf6663743a6fc58fcdb75d7551cd64", "md5": "df9e41ff2cf7430b4a29b24bb86ab7b0", "sha25
+2026-11-13T17:21:43.399000Z 61104 3 None sin_tecnica ev-wz=0.0 wz-ix=41.662964 {}
+2026-11-13T17:22:35.842000Z 61104 3 None sin_tecnica ev-wz=0.0 wz-ix=50.258081 {}
+2026-11-13T17:22:39.856000Z 92154 4 ['T1053'] regla_wazuh ev-wz=1.014 wz-ix=45.230181 {"file": {"hash": {"sha1": "bf09e52372cf6663743a6fc58fcdb75d7551cd64", "md5": "df9e41ff2cf7430b4a29b24bb86ab7b0", "sha25
+2026-11-13T17:23:19.714000Z 92154 4 ['T1053'] regla_wazuh ev-wz=1.365 wz-ix=66.203624 {"file": {"hash": {"sha1": "bf09e52372cf6663743a6fc58fcdb75d7551cd64", "md5": "df9e41ff2cf7430b4a29b24bb86ab7b0", "sha25
+2026-11-13T17:23:19.771000Z 92154 4 ['T1053'] regla_wazuh ev-wz=1.373 wz-ix=66.138789 {"file": {"hash": {"sha1": "bf09e52372cf6663743a6fc58fcdb75d7551cd64", "md5": "df9e41ff2cf7430b4a29b24bb86ab7b0", "sha25
+2026-11-13T17:23:24.179000Z 60608 4 None sin_tecnica ev-wz=0.0 wz-ix=63.103864 {}
+2026-11-13T17:23:24.194000Z 60608 4 None sin_tecnica ev-wz=0.0 wz-ix=63.088917 {}
+2026-11-13T17:23:24.210000Z 60608 4 None sin_tecnica ev-wz=0.0 wz-ix=63.072969 {}
+2026-11-13T17:25:40.114000Z 60702 5 None sin_tecnica ev-wz=0.0 wz-ix=48.933472 {}
+evento->wazuh n=85 mediana=0.9 min=0.0 max=5.1
+wazuh->indice n=85 mediana=43.4 min=7.6 max=74.5

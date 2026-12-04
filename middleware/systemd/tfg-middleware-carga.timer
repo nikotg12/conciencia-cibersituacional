@@ -1,0 +1,13 @@
+# Carga de indicadores cada hora, a y 45 (después de las recogidas de y 10 e y 25).
+[Unit]
+Description=TFG: carga de indicadores (cada hora, a y 45)
+
+[Timer]
+OnCalendar=*-*-* *:45:00
+# Si el SOC estaba apagado a esa hora, se lanza al arrancar (una vez).
+Persistent=true
+AccuracySec=1min
+Unit=tfg-middleware-carga.service
+
+[Install]
+WantedBy=timers.target
