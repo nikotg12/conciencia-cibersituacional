@@ -54,7 +54,3 @@ El *middleware* se ejecuta en la máquina SOC, en `/opt/tfg/middleware`, con un 
 
 - El repositorio no contiene contraseñas ni claves. Los ficheros que las necesitan se publican como plantillas sin valores (`.env.example`, `*.plantilla`); las claves de las API de ThreatFox y OTX se guardan en el SOC con `middleware/scripts/guardar_clave.sh`.
 - Tampoco contiene los datos brutos de los *feeds*, cuyas condiciones de uso no permiten redistribuirlos, ni el catálogo ATT&CK, la base de DB-IP o los avisos de CISA: los guiones los descargan y los comprueban contra sus resúmenes.
-
-## Licencia
-
-Todos los derechos reservados. El código se publica para su consulta como parte del Trabajo Fin de Grado.
