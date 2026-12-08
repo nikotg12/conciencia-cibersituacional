@@ -11,7 +11,7 @@ Marca de lectura: la hora de Wazuh (`event.created`) de la última alerta ya cop
 está vacío, se empieza en `DESDE_INICIAL` (después de `base-limpia-v1`, sin las alertas de SCA
 antiguas). Lo releído en el solape no se duplica: el `_id` es determinista y se escribe con
 `create`. Lectura con `tfg_middleware_ro` (solo lectura del indexador de Wazuh); escritura con
-`tfg_middleware`. El 6.5 lo ejecutará cada 60 s. Códigos de salida: 0 bien, 1 error.
+`tfg_middleware`. `tfg-middleware-ciclo.timer` lo ejecuta cada 60 s. Códigos de salida: 0 bien, 1 error.
 """
 
 from __future__ import annotations

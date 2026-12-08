@@ -11,7 +11,7 @@ repetir la correlación sobre el histórico) y algún observable. Indicadores vi
 observación posterior al inicio de la ventana menos 30 días. Las parejas se escriben en
 `tfg-correlaciones` con `create` y `_id` determinista: repetir el ciclo no duplica y conserva la
 hora de la primera detección (`event.created`). Lectura y escritura con `tfg_middleware`.
-El 6.5 lo ejecutará cada 60 s, después de las alertas. Códigos de salida: 0 bien, 1 error.
+`tfg-middleware-ciclo.timer` lo ejecuta cada 60 s, después de las alertas. Códigos de salida: 0 bien, 1 error.
 """
 
 from __future__ import annotations

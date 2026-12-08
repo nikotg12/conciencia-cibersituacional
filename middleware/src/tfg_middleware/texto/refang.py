@@ -1,9 +1,9 @@
 """*Refang* y normalización de textos de CTI, y comprobación de presencia literal.
 
 Los informes escriben los indicadores «desactivados» (*defanged*) para que no se puedan pulsar:
-`104.26.2[.]223`, `hxxps://malo[.]example`, `user[@]dominio`. La validación
-literal de la salida del LLM se hace **tras aplicar esta misma función al texto y a la salida del LLM**, y
-la referencia de IoC de CISA se calcula también sobre el texto normalizado.
+`104.26.2[.]223`, `hxxps://malo[.]example`, `user[@]dominio`. Los IoC del
+texto se extraen tras el *refang* (`extraccion.iocs`); la referencia de IoC de CISA se calcula con
+`presente` sobre el texto normalizado, y la evaluación compara valores con `normalizar`.
 
 Solo biblioteca estándar. Las sustituciones son deliberadamente conservadoras: únicamente formas
 de *defang* habituales entre corchetes, paréntesis o llaves, y `hxxp`/`fxp` al principio de un

@@ -32,7 +32,7 @@ registro = logging.getLogger(__name__)
 URL_POR_DEFECTO = "http://10.0.2.2:11434"
 MODELO_CHAT = "qwen3.5:9b"
 MODELO_EMBEDDINGS = "qwen3-embedding:0.6b"
-# Contexto: con fragmentos de 1 500 caracteres y 10 candidatas, la entrada no pasó de 1 391
+# Contexto: con fragmentos de 1 500 caracteres y 10 candidatas, la entrada no pasó de 1 720
 # tokens; 4 096 deja margen para ella y para la salida (20 480 serían para avisos enteros).
 NUM_CTX = 4_096
 # Tope de la salida: una vez el modelo entró en bucle (T1059.014, .015…) hasta 13 016 tokens y
