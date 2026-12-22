@@ -19,7 +19,7 @@ from tfg_middleware.colectores.confianza import VALOR_REPRESENTATIVO, etiqueta_s
         (70, "High"),
         (100, "High"),
         (75.0, "High"),
-        # Valores que aparecen en ThreatFox (respuesta del R6): 50, 65 → Medium; 75–100 → High.
+        # Valores que aparecen en ThreatFox (respuesta de la API): 50, 65 → Medium; 75–100 → High.
         (50, "Medium"),
         (65, "Medium"),
         (85, "High"),

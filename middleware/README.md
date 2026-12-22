@@ -23,6 +23,14 @@ El código se ejecuta en `/opt/tfg/middleware` con un usuario de sistema propio,
     └── registro/          fallos de los temporizadores
 ```
 
+Antes del primer despliegue, en el SOC, se crean el usuario y las carpetas:
+
+```bash
+sudo useradd --system --home-dir /nonexistent --no-create-home --shell /usr/sbin/nologin tfg-middleware
+sudo install -d -o root -g tfg-middleware -m 0750 /opt/tfg/middleware /opt/tfg/middleware/datos /opt/tfg/middleware/datos/attack
+sudo install -d -o tfg-middleware -g tfg-middleware -m 0750 /opt/tfg/middleware/datos/osint
+```
+
 Desde el anfitrión, con la clave SSH y el usuario del SOC en el entorno:
 
 ```bash
@@ -37,7 +45,7 @@ sudo sh -c 'umask 027 && /opt/tfg/middleware/.venv/bin/pip install --require-has
 sudo chgrp -R tfg-middleware /opt/tfg/middleware/.venv
 
 sudo bash /opt/tfg/middleware/scripts/obtener_catalogo_attack.sh     # se detiene si el SHA-256 no coincide
-sudo bash /opt/tfg/middleware/scripts/obtener_referencias.sh verificar
+sudo bash /opt/tfg/middleware/scripts/obtener_referencias.sh verificar     # sobre la copia congelada; «congelar» descarga una nueva, con otro manifiesto
 sudo bash /opt/tfg/middleware/scripts/guardar_clave.sh threatfox     # también: otx, tfg_middleware, tfg_middleware_ro
 sudo bash /opt/tfg/middleware/scripts/crear_indices.sh
 sudo bash /opt/tfg/middleware/scripts/kibana.sh importar

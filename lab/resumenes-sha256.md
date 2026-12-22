@@ -55,7 +55,7 @@ Calculados sobre los ficheros de este repositorio. Para comprobarlos desde la ra
 | `lab/soc/wazuh/agent.conf` | `3dc4368afe44ce295bb6db56893760457368753dcb1ba3779e3a887e91394865` |
 | `lab/soc/wazuh/docker-compose.yml` | `68a8c6ebe0207872bae60b170e2c78de8730fc0ec5041b5494f103480ddeeb77` |
 | `lab/soc/wazuh/internal_users.yml.plantilla` | `d34df03b30dc10026040b8579972478eaeabd02f050d9aa46803a8d2149de81f` |
-| `lab/soc/wazuh/local_rules.xml` | `aaa1f2d477d150c480458b92f6f9faf08703aaddb53795fd2d75fc00a023260a` |
+| `lab/soc/wazuh/local_rules.xml` | `90f025d95b9b49b9d5039b350e836d4de53918d3f7d5183f7027a34e2ce85043` |
 | `lab/soc/wazuh/tfg-credenciales.sh` | `29fb849d15e657e29c1afbff15066a641fe3d5fba82a4e4e84c4d029b4566b04` |
 | `lab/soc/wazuh/wazuh_manager.conf` | `b48dc9e9e52e4ecc27726fb996505aea4e6314876cfe53ed22c65e65cf8e734c` |
 | `lab/victima/sysmon/sysmonconfig-tfg.xml` | `70567b0e7d612358ad67ec58ec6de9fd7ed429132955126e689ffedac5b0ef9e` |

@@ -29,7 +29,7 @@ TABLA_REPO = Path(__file__).resolve().parents[1] / "tablas" / "equivalencias_att
 # SHA256 del manifiesto de las fuentes: 172 ficheros (con mitre.db).
 # El anterior (171 ficheros, sin mitre.db) era 882072728eaa…, guardado como MANIFIESTO-4.2.sha256.
 SHA256_MANIFIESTO = "b6a784d0774738d989bf6c2ca04eeee56afc713d8a31be05b8a4b2116f1a2a24"
-# SHA256 de la tabla de equivalencias del 4.2 (middleware/tablas/equivalencias_attack_19.2.csv).
+# SHA256 de la tabla de equivalencias (middleware/tablas/equivalencias_attack_19.2.csv).
 SHA256_TABLA = "60e0dc2dad494859df83058eca51377b981bbdfafa750a6347caa8a8a3ba293f"
 
 pytestmark = pytest.mark.skipif(

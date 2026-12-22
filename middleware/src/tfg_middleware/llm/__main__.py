@@ -23,7 +23,7 @@ from tfg_middleware.llm.ollama import TIEMPO_ESPERA, ClienteOllama, ErrorOllama
 
 registro = logging.getLogger("tfg_middleware.llm")
 
-# Solo para esta prueba: el esquema y el prompt definitivos son los del 7.3.
+# Solo para esta prueba: el esquema y el prompt definitivos son los de `extraccion.contexto`.
 _ESQUEMA_PRUEBA = {
     "type": "object",
     "properties": {

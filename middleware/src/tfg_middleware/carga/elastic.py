@@ -82,7 +82,7 @@ class ClienteElastic:
 
         Con `esperar`, la petición vuelve cuando los documentos ya son visibles en las búsquedas
         (`refresh=wait_for`), para que el `_count` final sea exacto. Con `accion="create"`
-        (alertas, 6.3), un `_id` que ya existe no se reescribe y se cuenta en `duplicados`.
+        (alertas), un `_id` que ya existe no se reescribe y se cuenta en `duplicados`.
         """
         resultado = ResultadoLote()
         if not documentos:

@@ -1,6 +1,6 @@
 """Colector de ThreatFox: normalización a ECS, descartes y recogida completa contra un servidor local.
 
-Los registros imitan la estructura real de `get_iocs` (la de la respuesta del R6), con valores
+Los registros imitan la estructura real de `get_iocs` (la de una respuesta de la API), con valores
 inventados: IP de documentación (RFC 5737/3849) y dominios `.example`.
 """
 

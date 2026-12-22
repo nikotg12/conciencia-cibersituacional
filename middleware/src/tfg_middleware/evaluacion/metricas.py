@@ -1,7 +1,7 @@
 """Métricas de la evaluación: técnicas (P, R y F1 micro, sin subtécnica) e IoC por patrones frente al STIX.
 
 Técnicas, por aviso:
-- referencia: las técnicas de su tabla (ya traducidas al procesar CISA) que existen en el catálogo
+- referencia: las técnicas que cita (tabla, marcas y enlaces; ya traducidas al procesar CISA) que existen en el catálogo
   Enterprise 19.2, llevadas a su técnica padre por `subtechnique-of` (se quitan, p. ej., las de
   Mobile o ICS, que no están en él);
 - predicción: las técnicas válidas del LLM, también llevadas a la técnica padre;

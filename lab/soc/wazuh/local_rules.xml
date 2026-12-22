@@ -21,7 +21,7 @@
 <!--
   Reglas del TFG: hacen visibles en wazuh-alerts las
   consultas DNS y las conexiones de Sysmon, que las reglas 61650 y 61605 dejan en nivel 0.
-  Son necesarias para la correlación por IoC (escenario R6). Nivel 3 y sin mitre: no
+  Son necesarias para la correlación por IoC (escenario 3). Nivel 3 y sin mitre: no
   afirman ninguna técnica, para no introducir falsos positivos en la correlación por técnica.
   No llevan los grupos sysmon_event3 ni sysmon_event_22: las reglas 921xx se enganchan con
   if_group sysmon_event3 y podría formarse un ciclo (92101 - 100102 - 92101).

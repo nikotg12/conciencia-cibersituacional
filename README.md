@@ -2,7 +2,7 @@
 
 Código y configuración del Trabajo Fin de Grado *«Diseño y desarrollo de un sistema de conciencia cibersituacional para visualización de amenazas en tiempo real a partir de sistemas Red team y Blue team»*, de Nicolás Tsingos Gallego (Escuela Técnica Superior de Ingenieros de Telecomunicación, Universidad Politécnica de Madrid, 2027).
 
-El repositorio recoge el sistema en el estado con el que se obtuvieron los resultados del capítulo 6 de la memoria. La descripción completa, el diseño y la evaluación están en la memoria; las versiones exactas del *software*, en su anexo C.
+El repositorio recoge el sistema en el estado con el que se obtuvieron los resultados del capítulo 6 de la memoria. La descripción completa, el diseño y la evaluación están en la memoria; las versiones exactas del *software*, en su anexo C. Documenta el sistema evaluado; no es un instalador: montarlo desde cero exige además el laboratorio del capítulo 5.
 
 ![Panel de conciencia cibersituacional en Kibana](docs/panel.png)
 
@@ -44,7 +44,11 @@ python3 -m venv .venv
 .venv/bin/python -m pytest
 ```
 
-Las pruebas no necesitan red. Las que comprueban las cifras sobre las fuentes reales se omiten si no están en `/opt/tfg/middleware/datos/` el catálogo ATT&CK y las referencias congeladas, que se obtienen con `scripts/obtener_catalogo_attack.sh` y `scripts/obtener_referencias.sh` (ambos verifican el SHA-256 antes de usarlos).
+Las pruebas no necesitan red. Las que usan datos reales se omiten si estos no están en `/opt/tfg/middleware/datos/`:
+
+- el catálogo ATT&CK, que descarga y comprueba `scripts/obtener_catalogo_attack.sh`;
+- las referencias congeladas (DB-IP e IANA). `scripts/obtener_referencias.sh verificar` comprueba la copia original; una descarga nueva no reproduce su manifiesto, porque algunas listas cambian con el tiempo;
+- las reglas de Wazuh, `mitre.db` y el paquete de ET Open, que se copiaron de la instalación y no tienen guion de descarga.
 
 ## Despliegue
 
@@ -53,4 +57,4 @@ El *middleware* se ejecuta en la máquina SOC, en `/opt/tfg/middleware`, con un 
 ## Datos y secretos
 
 - El repositorio no contiene contraseñas ni claves. Los ficheros que las necesitan se publican como plantillas sin valores (`.env.example`, `*.plantilla`); las claves de las API de ThreatFox y OTX se guardan en el SOC con `middleware/scripts/guardar_clave.sh`.
-- Tampoco contiene los datos brutos de los *feeds*, cuyas condiciones de uso no permiten redistribuirlos, ni el catálogo ATT&CK, la base de DB-IP o los avisos de CISA: los guiones los descargan y los comprueban contra sus resúmenes.
+- Tampoco contiene los datos brutos de los *feeds*, cuyas condiciones de uso no permiten redistribuirlos, ni el catálogo ATT&CK, la base de DB-IP o los avisos de CISA. El catálogo lo descarga y lo comprueba un guion; los avisos de CISA se descargan a mano desde el navegador y `middleware/scripts/subir_cisa.sh` los copia a la máquina SOC con su resumen.

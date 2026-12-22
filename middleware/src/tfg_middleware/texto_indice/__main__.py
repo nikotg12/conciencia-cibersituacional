@@ -149,7 +149,7 @@ def orden_cargar(salida: Path, catalogo: Catalogo) -> dict[str, Any]:
     for ejemplo in resultado.ejemplos_error:
         registro.error("  %s", ejemplo)
 
-    # metodo = patron: IoC de los avisos de CISA con el contexto del 7.4.
+    # metodo = patron: IoC de los avisos de CISA con el contexto que dio el LLM en la evaluación.
     geo = cargar_dbip()
     textos = {d["cisa"]["aviso"]: d for d in _leer(TEXTOS_CISA)}
     extracciones = {d["aviso"]: d for d in _leer(EXTRACCIONES_CISA) if d["modo"] == "con_rag"}

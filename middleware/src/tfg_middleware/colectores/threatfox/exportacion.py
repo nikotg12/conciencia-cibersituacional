@@ -13,7 +13,7 @@ tags, anonymous, reporter`. `tags` es una cadena separada por comas y las fechas
 (`2026-11-09 18:37:30`, UTC).
 
 `adaptar` convierte cada registro a la forma de `get_iocs` para reutilizar sin cambios la
-normalización del 5.1. Respecto a la API faltan `threat_type_desc` (así que no hay
+normalización de `get_iocs`. Respecto a la API faltan `threat_type_desc` (así que no hay
 `threat.indicator.description`), `ioc_type_desc` y `malware_malpedia`.
 
 Validación (si algo falla, `ErrorFuente`; el bruto ya está guardado para estudiarlo):
